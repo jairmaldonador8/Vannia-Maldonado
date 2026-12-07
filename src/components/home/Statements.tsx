@@ -2,7 +2,6 @@
 
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
-import { Particles } from "@/components/motion/Particles";
 import { statements } from "@/content";
 
 const { first, second, third } = statements;
@@ -58,7 +57,6 @@ export function Statements() {
       {/* pinned scroll-driven variant */}
       <div ref={track} className="relative h-[380svh] motion-reduce:hidden">
         <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-          <Particles />
           <div className="wrap relative z-10 grid w-full items-center [&>*]:col-start-1 [&>*]:row-start-1">
             <motion.p style={one} className={`${base} ${size}`}>{first}</motion.p>
             <motion.p style={two} className={`${base} ${sizeLong}`}>{second}</motion.p>
