@@ -1,0 +1,46 @@
+import { content } from "@/content";
+import { BookingFlow } from "@/components/booking/BookingFlow";
+import { Reveal } from "@/components/motion/Reveal";
+import { whatsappLink } from "@/lib/client/site";
+
+export function BookingSection({ asPage = false }: { asPage?: boolean }) {
+  const { booking, doctor } = content;
+  const Heading = asPage ? "h1" : "h2";
+  return (
+    <section id="agendar" aria-labelledby="agendar-title" className={`section relative overflow-hidden bg-cream ${asPage ? "pt-[calc(var(--header-h)+4rem)]" : ""}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 size-[34rem] rounded-full bg-peach-light/70 blur-3xl" />
+      <div className="wrap relative grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+            <Reveal><p className="t-eyebrow">Agendar</p></Reveal>
+            <Reveal delay={0.08}>
+              <Heading id="agendar-title" className="t-h1 mt-5">
+                {booking.title.replace(/\.$/, "")}
+                <span className="t-em">.</span>
+              </Heading>
+            </Reveal>
+            <Reveal delay={0.15}><p className="t-lead mt-6">{booking.intro}</p></Reveal>
+            <Reveal delay={0.2}>
+              <ul className="mt-8 space-y-3 text-[0.95rem]">
+                {booking.reassurance.map((r) => (
+                  <li key={r} className="flex items-center gap-3">
+                    <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-peach text-xs text-ink">✓</span>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 text-sm text-ink-soft">
+                ¿Prefieres hablar?{" "}
+                <a href={`tel:${doctor.phoneE164}`} className="link-underline font-semibold text-ink t-num">{doctor.phoneDisplay}</a> o por{" "}
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-ink">WhatsApp</a>.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <BookingFlow headingLevel={asPage ? 2 : 3} />
+        </div>
+      </div>
+    </section>
+  );
+}
