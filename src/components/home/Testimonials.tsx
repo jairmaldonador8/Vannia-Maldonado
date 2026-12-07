@@ -5,7 +5,7 @@ export function Testimonials() {
   return (
     <section aria-labelledby="testimonios-title" className="section border-t border-line">
       <div className="wrap">
-        <Reveal><p id="testimonios-title" className="t-cap text-mocha-deep">Testimonios</p></Reveal>
+        <p id="testimonios-title" className="t-cap text-mocha-deep">Testimonios</p>
         <ul className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-16">
           {content.testimonials.map((t, i) => (
             <Reveal as="li" key={i} delay={0.08 * i}>

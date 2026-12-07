@@ -23,7 +23,7 @@ export function Technique() {
       <div className="wrap">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Reveal><p className="t-cap text-mocha-deep">La técnica</p></Reveal>
+            <p className="t-cap text-mocha-deep">La técnica</p>
             <h2 id="tecnica-title" className="t-h2 mt-5">
               <WordsReveal text="Rinoplastia *ultrasónica.*" />
             </h2>

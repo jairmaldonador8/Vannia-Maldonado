@@ -11,14 +11,14 @@ export function BookingSection({ asPage = false }: { asPage?: boolean }) {
       <div className="wrap relative grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-            <Reveal><p className="t-cap text-mocha-deep">Agendar</p></Reveal>
+            <p className="t-cap text-mocha-deep">Agendar</p>
             <Reveal delay={0.08}>
               <Heading id="agendar-title" className="t-h2 mt-5">
                 {booking.title.replace(/\.$/, "")}
                 <span className="t-em">.</span>
               </Heading>
             </Reveal>
-            <Reveal delay={0.15}><p className="t-lead mt-6">{booking.intro}</p></Reveal>
+            <p className="t-lead mt-6">{booking.intro}</p>
             <Reveal delay={0.2}>
               <ul className="mt-8 space-y-3 text-[0.95rem]">
                 {booking.reassurance.map((r) => (

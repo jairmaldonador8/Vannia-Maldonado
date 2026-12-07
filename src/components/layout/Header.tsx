@@ -21,7 +21,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-md transition-shadow duration-500 ${scrolled || !home ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 bg-white/95 transition-shadow duration-500 ${scrolled || !home ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}
       >
         <div className="mx-auto grid h-[var(--header-h)] max-w-[120rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 sm:px-8">
           <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">

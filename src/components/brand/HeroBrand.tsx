@@ -2,6 +2,7 @@
 
 import { cubicBezier, motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
+import { Particles } from "@/components/motion/Particles";
 import { Wordmark } from "./Wordmark";
 
 const ease = cubicBezier(0.65, 0, 0.35, 1);
@@ -64,6 +65,7 @@ export function HeroBrand() {
 
   return (
     <section aria-label="Presentación" className="relative h-[100svh] min-h-[22rem] motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:pb-16 motion-reduce:pt-[calc(var(--header-h)+6rem)]">
+      <Particles />
       <motion.h1 ref={ref} className="wm-overlay" style={{ x: "-50%", y, scale }}>
         <Wordmark />
       </motion.h1>

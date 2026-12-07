@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { DUR, EASE, STAGGER } from "@/lib/client/motion";
 import { splitEmphasis } from "@/lib/client/site";
 
 type Props = {
@@ -17,7 +18,8 @@ type Props = {
  * so the text stays in the DOM and is never faded). Italic emphasis segments get .t-em.
  * Full text is exposed once via an sr-only span; the animated words are aria-hidden.
  */
-export function WordsReveal({ text, className, delay = 0, stagger = 0.07, immediate = false }: Props) {
+export function WordsReveal({ text, className, delay = 0, stagger = STAGGER.text, immediate = false }: Props) {
+  const reduce = useReducedMotion();
   const parts = splitEmphasis(text);
   let i = 0;
   const trigger = immediate
@@ -43,12 +45,16 @@ export function WordsReveal({ text, className, delay = 0, stagger = 0.07, immedi
             <span
               key={key}
               className="inline-block overflow-hidden align-bottom"
-              style={{ paddingBottom: "0.14em", marginBottom: "-0.14em" }}
+              style={{ paddingBottom: "0.14em", marginBottom: "-0.14em", paddingInline: "0.08em", marginInline: "-0.08em" }}
             >
               <motion.span
-                className={`inline-block ${part.em ? "t-em" : ""}`}
-                variants={{ hidden: { y: immediate ? "32%" : "115%" }, show: { y: "0%" } }}
-                transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+                className={`words-in inline-block ${part.em ? "t-em" : ""}`}
+                variants={
+                  reduce
+                    ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
+                    : { hidden: { y: immediate ? "32%" : "115%" }, show: { y: "0%" } }
+                }
+                transition={{ duration: reduce ? DUR.fast : DUR.slow, ease: EASE }}
               >
                 {tok}
               </motion.span>

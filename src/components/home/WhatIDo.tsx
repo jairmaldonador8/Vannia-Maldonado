@@ -6,7 +6,7 @@ export function WhatIDo() {
   return (
     <section id="servicios" aria-labelledby="hago-title" className="section">
       <div className="wrap">
-        <Reveal><p className="t-cap text-mocha-deep">Lo que hago</p></Reveal>
+        <p className="t-cap text-mocha-deep">Lo que hago</p>
         <h2 id="hago-title" className="sr-only">Lo que hago</h2>
         <ul className="mt-10 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
           {whatIDo.map((s, i) => (

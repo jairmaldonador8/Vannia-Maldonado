@@ -19,7 +19,7 @@ export function Story() {
   return (
     <section id="historia" aria-labelledby="historia-title" className="section border-t border-line">
       <div className="wrap">
-        <Reveal><p className="t-cap text-mocha-deep">Mi historia</p></Reveal>
+        <p className="t-cap text-mocha-deep">Mi historia</p>
         <h2 id="historia-title" className="t-h1 mt-5 max-w-4xl">{story.intro}</h2>
 
         <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12">

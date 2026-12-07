@@ -1,22 +1,33 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import type { CaseStudy } from "@/content/types";
 import { caseHref } from "@/lib/client/site";
+import { RevealImage } from "@/components/motion/RevealImage";
+import { DUR, EASE } from "@/lib/client/motion";
 
-export function aspectClass(c: CaseStudy): string {
-  const { width = 1, height = 1 } = c.composite ?? {};
-  return height / width > 1.1 ? "aspect-[4/5]" : "aspect-square";
-}
+type Props = {
+  study: CaseStudy;
+  index: number;
+  total: number;
+  /** stagger within a row */
+  delay?: number;
+  priority?: boolean;
+  sizes?: string;
+  eager?: boolean;
+};
 
-type Props = { study: CaseStudy; index: number; priority?: boolean; sizes?: string; className?: string };
+const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Product-grid style: bare image, centred small-caps caption. */
-export function CaseCard({ study, index, priority, sizes = "(min-width:1024px) 33vw, 100vw", className = "" }: Props) {
+/** Product-grid style: bare image revealed by a curtain, centred small-caps caption rising in after it. */
+export function CaseCard({ study, index, total, delay = 0, priority, sizes = "(min-width:1024px) 33vw, 100vw", eager }: Props) {
   const img = study.composite ?? study.after ?? study.before;
   return (
-    <article className={`group ${className}`}>
+    <article className="group">
       <Link href={caseHref(study.slug)} className="block focus-visible:outline-offset-8">
-        <div className="relative aspect-square overflow-hidden bg-paper">
+        <RevealImage delay={delay} eager={eager} className="relative aspect-square bg-paper">
           {img && (
             <Image
               src={img.src}
@@ -24,18 +35,24 @@ export function CaseCard({ study, index, priority, sizes = "(min-width:1024px) 3
               fill
               sizes={sizes}
               priority={priority}
-              className="object-cover object-top transition-transform duration-[1400ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]"
+              className="object-cover object-top transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
             />
           )}
-        </div>
-        <div className="mt-5 text-center">
-          <p className="t-cap">
-            Caso <span className="t-num">{String(index + 1).padStart(2, "0")}</span>
+        </RevealImage>
+        <motion.div
+          className="mt-5 text-center"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+          transition={{ duration: DUR.base, delay: delay + 0.45, ease: EASE }}
+        >
+          <p className="t-cap t-num">
+            {pad(index + 1)} / {pad(total)}
             {study.video && <span className="text-mocha-deep"> · Video</span>}
           </p>
-          <p className="mt-1.5 text-[0.8125rem] uppercase tracking-[0.08em] text-ink-soft">{study.procedure}</p>
-          <p className="t-cap mt-3 inline-block border-b border-transparent text-mocha-deep transition-colors group-hover:border-mocha-deep">Ver caso</p>
-        </div>
+          <p className="mt-2 text-[0.8125rem] uppercase tracking-[0.08em] text-ink-soft">{study.procedure}</p>
+          <p className="t-cap link-underline mt-3 inline-block text-mocha-deep group-hover:[background-size:100%_1px]">Ver caso</p>
+        </motion.div>
       </Link>
     </article>
   );

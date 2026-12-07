@@ -1,56 +1,56 @@
 import Link from "next/link";
 import { content } from "@/content";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { NAV_ALL } from "./nav";
 
-const h = "t-cap text-mocha-deep";
-const li = "text-[0.9375rem] text-ink-soft";
+const head = "t-cap text-mocha-deep";
+const link = "t-nav link-underline inline-block py-1.5 text-ink hover:text-mocha-deep";
 
 export function Footer() {
   const { doctor } = content;
   return (
-    <footer className="border-t border-line bg-white">
-      <div className="wrap py-16 lg:py-24">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="font-display text-2xl font-light uppercase tracking-[0.05em]">Vannia Maldonado</p>
-            <p className="mt-3 max-w-[22ch] text-sm leading-relaxed text-ink-soft">{doctor.title}</p>
-          </div>
-          <div>
-            <h2 className={h}>Consultorio</h2>
-            <address className={`${li} mt-4 not-italic leading-relaxed`}>
-              {doctor.address}
-            </address>
+    <footer className="overflow-hidden border-t border-line bg-white">
+      <div className="wrap pt-16 lg:pt-24">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
+            <h2 className={head}>Consultorio</h2>
+            <address className="mt-5 max-w-[30ch] text-[0.875rem] not-italic leading-relaxed text-ink-soft">{doctor.address}</address>
             {doctor.mapsUrl && (
-              <a href={doctor.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-3 inline-block text-sm">
+              <a href={doctor.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${link} mt-3`}>
                 Cómo llegar<span className="sr-only"> (se abre en una pestaña nueva)</span> ↗
               </a>
             )}
           </div>
-          <div>
-            <h2 className={h}>Explora</h2>
-            <ul className={`${li} mt-4 space-y-2`}>
+          <nav aria-label="Explora" className="lg:col-span-3 lg:col-start-6">
+            <h2 className={head}>Explora</h2>
+            <ul className="mt-4">
               {NAV_ALL.map((l) => (
-                <li key={l.href}><Link href={l.href} className="link-underline hover:text-ink">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} className={link}>{l.label}</Link></li>
               ))}
-              <li><Link href="/aviso-de-privacidad" className="link-underline hover:text-ink">Aviso de privacidad</Link></li>
             </ul>
-          </div>
-          <div>
-            <h2 className={h}>Contacto</h2>
-            <ul className={`${li} mt-4 space-y-2`}>
-              <li><a href={`tel:${doctor.phoneE164}`} className="link-underline t-num hover:text-ink">{doctor.phoneDisplay}</a></li>
+          </nav>
+          <div className="lg:col-span-3 lg:col-start-9">
+            <h2 className={head}>Contacto</h2>
+            <ul className="mt-4">
+              <li><a href={`tel:${doctor.phoneE164}`} className={`${link} t-num`}>{doctor.phoneDisplay}</a></li>
               {doctor.socials.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ink">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className={link}>
                     {s.label}<span className="sr-only"> (se abre en una pestaña nueva)</span> ↗
                   </a>
                 </li>
               ))}
+              <li><Link href="/aviso-de-privacidad" className={link}>Aviso de privacidad</Link></li>
             </ul>
           </div>
         </div>
-        <p className="mt-16 border-t border-line pt-6 text-[0.8125rem] text-ink-soft">
-          © 2026 {doctor.name}. {doctor.credentials.find((c) => c.startsWith("Cédula")) ?? ""}
+
+        <div aria-hidden="true" className="mt-20 flex justify-center lg:mt-28" style={{ ["--wm-w" as string]: "min(calc(100vw - 3rem), 110rem)" }}>
+          <Wordmark className="w-full text-center text-ink/90 [&_.wm-word]:animate-none" />
+        </div>
+
+        <p className="t-nav border-t border-line pb-24 pt-6 text-center text-ink-soft sm:pb-8">
+          © 2026 {doctor.name} · {doctor.credentials.find((c) => c.startsWith("Cédula")) ?? ""}
         </p>
       </div>
     </footer>

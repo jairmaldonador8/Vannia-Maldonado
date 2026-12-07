@@ -34,11 +34,11 @@ export function AboutIntro() {
           </motion.div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <Reveal><p className="t-cap text-mocha-deep">Sobre mí</p></Reveal>
+          <p className="t-cap text-mocha-deep">Sobre mí</p>
           <Reveal delay={0.08}>
             <h2 id="intro-title" className="t-h2 mt-5">{doctor.name}</h2>
           </Reveal>
-          <Reveal delay={0.16}><p className="t-lead mt-6">{doctor.shortBio}</p></Reveal>
+          <p className="t-lead mt-6">{doctor.shortBio}</p>
           <Reveal delay={0.22}>
             <ul className="mt-8 space-y-1 border-t border-line pt-6 text-[0.875rem] leading-relaxed text-ink-soft">
               {credentials.map((c) => <li key={c}>{c}</li>)}

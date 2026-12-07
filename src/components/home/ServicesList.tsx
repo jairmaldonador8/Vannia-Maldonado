@@ -5,7 +5,7 @@ export function ServicesList() {
   return (
     <section id="areas" aria-labelledby="areas-title" className="section border-t border-line">
       <div className="wrap">
-        <Reveal><p className="t-cap text-mocha-deep">Áreas de práctica</p></Reveal>
+        <p className="t-cap text-mocha-deep">Áreas de práctica</p>
         <h2 id="areas-title" className="t-h2 mt-4 max-w-3xl">Servicios médico-quirúrgicos</h2>
         <ul className="mt-14 border-t border-line">
           {content.services.map((s, i) => (

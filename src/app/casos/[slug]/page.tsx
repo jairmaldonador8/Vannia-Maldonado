@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { content } from "@/content";
 import { Reveal } from "@/components/motion/Reveal";
+import { RevealImage } from "@/components/motion/RevealImage";
 import { WordsReveal } from "@/components/motion/WordsReveal";
-import { aspectClass } from "@/components/cases/CaseCard";
+import { aspectClass } from "@/lib/client/aspect";
 import { caseHref } from "@/lib/client/site";
 
 export function generateStaticParams() {
@@ -68,11 +69,11 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
 
       <div className="wrap mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <div className="space-y-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+          <div className="space-y-6">
             {media.map((m, i) => (
-              <figure key={m.src} className={`relative overflow-hidden bg-paper ${i === 0 ? aspectClass(study) : "aspect-[4/5]"}`}>
+              <RevealImage key={m.src} eager={i === 0} delay={i * 0.12} className={`relative bg-paper ${i === 0 ? aspectClass(study) : "aspect-[4/5]"}`}>
                 <Image src={m.src} alt={m.alt} fill priority={i === 0} sizes="(min-width:1024px) 48vw, 94vw" className="object-cover object-top" />
-              </figure>
+              </RevealImage>
             ))}
             <p className="text-sm text-ink-soft">{study.patientAlias} · Imagen publicada con autorización de la paciente.</p>
           </div>
