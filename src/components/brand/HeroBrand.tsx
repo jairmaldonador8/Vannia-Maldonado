@@ -63,7 +63,7 @@ export function HeroBrand() {
   }, [scrollY, scale, y]);
 
   return (
-    <section aria-label="Presentación" className="relative h-[100svh] min-h-[32rem] motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:pb-16 motion-reduce:pt-[calc(var(--header-h)+6rem)]">
+    <section aria-label="Presentación" className="relative h-[100svh] min-h-[22rem] motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:pb-16 motion-reduce:pt-[calc(var(--header-h)+6rem)]">
       <motion.h1 ref={ref} className="wm-overlay" style={{ x: "-50%", y, scale }}>
         <Wordmark />
       </motion.h1>

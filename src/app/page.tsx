@@ -1,4 +1,5 @@
 import { HeroBrand } from "@/components/brand/HeroBrand";
+import { AboutIntro } from "@/components/home/AboutIntro";
 import { Statements } from "@/components/home/Statements";
 import { WhatIDo } from "@/components/home/WhatIDo";
 import { CasesGrid } from "@/components/home/CasesGrid";
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <HeroBrand />
+      <AboutIntro />
       <Statements />
       <WhatIDo />
       <CasesGrid />

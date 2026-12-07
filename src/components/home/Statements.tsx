@@ -6,9 +6,10 @@ import { statements } from "@/content";
 
 const { first, second, third } = statements;
 const base = "font-display font-light leading-[1.02] tracking-[-0.03em] text-ink";
-const size = "text-[clamp(2.6rem,7.4vw,7.5rem)]";
+// min(vw, svh) keeps lines inside short (landscape-phone) viewports.
+const size = "text-[clamp(2.2rem,min(7.4vw,15svh),7.5rem)]";
 // "otorrinolaringología" is one 20-letter word: it needs a smaller floor on phones.
-const sizeLong = "text-[clamp(1.7rem,6.2vw,7.5rem)]";
+const sizeLong = "text-[clamp(1.5rem,min(6.2vw,12svh),7.5rem)]";
 
 function useWindow(p: MotionValue<number>, a: number, b: number, c: number, d: number) {
   return {

@@ -2,7 +2,14 @@
 
 import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
-import { useEffect, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, type MutableRefObject, type ReactNode } from "react";
+
+const LenisContext = createContext<MutableRefObject<Lenis | null> | null>(null);
+
+/** Ref to the live Lenis instance (null when reduced motion is on). */
+export function useLenisRef() {
+  return useContext(LenisContext);
+}
 
 /**
  * Global motion setup.
@@ -12,6 +19,7 @@ import { useEffect, type ReactNode } from "react";
  *   and reacts live if the preference changes.
  */
 export function Providers({ children }: { children: ReactNode }) {
+  const lenisRef = useRef<Lenis | null>(null);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis: Lenis | null = null;
@@ -24,12 +32,14 @@ export function Providers({ children }: { children: ReactNode }) {
     const start = () => {
       if (lenis) return;
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: { offset: -72 } });
+      lenisRef.current = lenis;
       raf = requestAnimationFrame(loop);
     };
     const stop = () => {
       cancelAnimationFrame(raf);
       lenis?.destroy();
       lenis = null;
+      lenisRef.current = null;
     };
     const sync = () => (mq.matches ? stop() : start());
 
@@ -41,5 +51,9 @@ export function Providers({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LenisContext.Provider value={lenisRef}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LenisContext.Provider>
+  );
 }

@@ -149,7 +149,7 @@ body {
   .wm-word { display: inline-block; animation: wm-rise 1s var(--ease-out-expo) both; }
   .wm-word + .wm-word { animation-delay: 0.22s; margin-left: 0.28em; }
   .wm-overlay {
-    --wm-w: min(94vw, 110rem);
+    --wm-w: min(82vw, 40rem);
     position: fixed; left: 50%; top: calc(50svh - (var(--wm-w) / var(--wm-k)) / 2);
     width: var(--wm-w); z-index: 60; text-align: center; transform-origin: 50% 0; pointer-events: none;
     color: var(--color-ink);
@@ -202,6 +202,15 @@ body {
 @keyframes wm-rise { from { opacity: 0; transform: translateY(0.22em); } to { opacity: 1; transform: none; } }
 @keyframes cue { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
 @keyframes pulse-ring { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.7); opacity: 0; } }
+
+@media (min-width: 768px) { .wm-overlay { --wm-w: min(68vw, 52rem); } }
+@media (min-width: 1024px) { .wm-overlay { --wm-w: min(60vw, 64rem); } }
+
+/* About-intro portrait reveal: reduced motion just shows the image. */
+@media (prefers-reduced-motion: reduce) {
+  .about-clip { clip-path: none !important; }
+  .about-img { transform: none !important; }
+}
 
 /* Reduced motion: wordmark is rendered already docked in the header centre. */
 @media (prefers-reduced-motion: reduce) {

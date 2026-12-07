@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { content } from "@/content";
-import { InstallButton } from "@/components/pwa/InstallButton";
 import { NAV_ALL } from "./nav";
 
 const h = "t-cap text-mocha-deep";
@@ -47,7 +46,6 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li><InstallButton className="link-underline text-left hover:text-ink" /></li>
             </ul>
           </div>
         </div>

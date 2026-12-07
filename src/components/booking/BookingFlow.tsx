@@ -16,7 +16,6 @@ import {
   type DetailsErrors,
   type DetailsValues,
 } from "@/lib/client/booking";
-import { notifyBookingSuccess } from "@/components/pwa/install-store";
 import { whatsappLink } from "@/lib/client/site";
 import { Calendar } from "./Calendar";
 import { Confirmation } from "./Confirmation";
@@ -100,7 +99,6 @@ export function BookingFlow({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
 
     if (result.ok) {
       setBooking(result.data);
-      notifyBookingSuccess();
       go(5);
       return;
     }

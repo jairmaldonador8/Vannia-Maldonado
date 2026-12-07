@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { content } from "@/content";
 import { whatsappLink } from "@/lib/client/site";
+import { useLenisRef } from "@/components/motion/Providers";
 import { BOOK_HREF, NAV_ALL } from "./nav";
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -13,12 +14,15 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
   const panel = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const skipRestore = useRef(false);
+  const lenis = useLenisRef();
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     const root = document.documentElement;
     root.style.overflow = "hidden";
+    const smooth = lenis?.current;
+    smooth?.stop();
     panel.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -49,10 +53,11 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       desktop.removeEventListener("change", onDesktop);
       document.removeEventListener("keydown", onKey);
       root.style.overflow = "";
+      smooth?.start();
       if (!skipRestore.current) previous?.focus();
       skipRestore.current = false;
     };
-  }, [open, onClose]);
+  }, [open, onClose, lenis]);
 
   // Following a link moves the user elsewhere: do not pull focus back to the hamburger.
   const navigate = () => {

@@ -21,7 +21,7 @@ export function Technique() {
   return (
     <section id="tecnica" aria-labelledby="tecnica-title" className="section">
       <div className="wrap">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Reveal><p className="t-cap text-mocha-deep">La técnica</p></Reveal>
             <h2 id="tecnica-title" className="t-h2 mt-5">
@@ -43,7 +43,7 @@ export function Technique() {
           </div>
 
           <Reveal className="lg:col-span-6 lg:col-start-7">
-            <div className="overflow-hidden border border-line bg-white">
+            <div className="overflow-x-auto border border-line bg-white">
               <table className="w-full border-collapse text-left text-[0.9375rem]">
                 <caption className="px-6 pt-6 text-left font-display text-2xl">Tradicional vs. ultrasónica</caption>
                 <thead>

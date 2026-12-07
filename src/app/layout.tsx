@@ -8,7 +8,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
-import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { PhysicianJsonLd } from "@/components/seo/JsonLd";
 
 const fraunces = Fraunces({
@@ -62,7 +61,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="contenido">{children}</main>
           <Footer />
           <WhatsAppButton />
-          <InstallPrompt />
         </Providers>
         <ServiceWorkerRegister />
         <PhysicianJsonLd />
