@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { NAV_ALL } from "./nav";
 
 const head = "t-cap text-mocha-deep";
-const link = "t-nav link-underline inline-block py-1.5 text-ink hover:text-mocha-deep";
+const link = "t-nav link-underline inline-block max-w-full py-1.5 text-ink [overflow-wrap:anywhere] hover:text-mocha-deep";
 
 export function Footer() {
   const { doctor } = content;
@@ -14,7 +14,10 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
             <h2 className={head}>Consultorio</h2>
-            <address className="mt-5 max-w-[30ch] text-[0.875rem] not-italic leading-relaxed text-ink-soft">{doctor.address}</address>
+            <address className="mt-5 max-w-[34ch] text-[0.875rem] not-italic leading-relaxed text-ink-soft">{doctor.address}</address>
+            {doctor.secondaryLocation && (
+              <p className="mt-3 max-w-[34ch] text-[0.875rem] leading-relaxed text-ink-soft">{doctor.secondaryLocation.name}: {doctor.secondaryLocation.note}</p>
+            )}
             {doctor.mapsUrl && (
               <a href={doctor.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${link} mt-3`}>
                 Cómo llegar<span className="sr-only"> (se abre en una pestaña nueva)</span> ↗
@@ -33,6 +36,7 @@ export function Footer() {
             <h2 className={head}>Contacto</h2>
             <ul className="mt-4">
               <li><a href={`tel:${doctor.phoneE164}`} className={`${link} t-num`}>{doctor.phoneDisplay}</a></li>
+              {doctor.email && <li><a href={`mailto:${doctor.email}`} className={`${link} normal-case tracking-normal break-all`}>{doctor.email}</a></li>}
               {doctor.socials.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className={link}>
@@ -50,7 +54,7 @@ export function Footer() {
         </div>
 
         <p className="t-nav border-t border-line pb-24 pt-6 text-center text-ink-soft sm:pb-8">
-          © 2026 {doctor.name} · {doctor.credentials.find((c) => c.startsWith("Cédula")) ?? ""}
+          {doctor.legalLine ?? `© 2026 ${doctor.name}`}
         </p>
       </div>
     </footer>

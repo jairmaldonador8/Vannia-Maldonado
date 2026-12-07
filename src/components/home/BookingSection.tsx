@@ -33,6 +33,13 @@ export function BookingSection({ asPage = false }: { asPage?: boolean }) {
                 <a href={`tel:${doctor.phoneE164}`} className="link-underline font-semibold text-ink t-num">{doctor.phoneDisplay}</a> o por{" "}
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-ink">WhatsApp</a>.
               </p>
+              {doctor.doctoraliaUrl && booking.doctoraliaLabel && (
+                <p className="mt-3 text-sm text-ink-soft">
+                  <a href={doctor.doctoraliaUrl} target="_blank" rel="noopener noreferrer" className="t-cap link-underline text-ink">
+                    {booking.doctoraliaLabel}<span className="sr-only"> (se abre en una pestaña nueva)</span> ↗
+                  </a>
+                </p>
+              )}
             </Reveal>
           </div>
         </div>

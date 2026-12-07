@@ -182,6 +182,8 @@ export function BookingFlow({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold">
                       Escribir por WhatsApp
                     </a>
+                    {" o llama al "}
+                    <a href={`tel:${content.doctor.phoneE164}`} className="link-underline t-num font-semibold">{content.doctor.phoneDisplay}</a>.
                   </>
                 )}
               </p>

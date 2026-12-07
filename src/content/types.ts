@@ -8,8 +8,20 @@ export type ImageRef = {
   height?: number;
 };
 
+export type TrainingItem = { kind: string; title: string; place?: string };
+
 export type Doctor = {
   name: string; // "Dra. Vannia Maldonado"
+  fullName?: string; // legal name
+  legalLine?: string; // footer line with cédulas
+  bio?: string[]; // first-person paragraphs, verbatim
+  bioExcerpt?: string;
+  training?: TrainingItem[];
+  email?: string;
+  secondaryLocation?: { name: string; note: string };
+  schedule?: string;
+  payment?: string;
+  doctoraliaUrl?: string;
   title: string; // specialty line
   credentials: string[]; // cédulas, certifications — only real facts from legacy site
   portrait: ImageRef;
@@ -36,6 +48,7 @@ export type Hero = {
   primaryCta: string; // -> #agendar
   secondaryCta: string; // -> #casos
   stats: { value: string; label: string }[];
+  trust?: { link: string; text: string; href: string };
 };
 
 export type StoryChapter = {
@@ -69,9 +82,11 @@ export type Service = {
   name: string;
   summary: string;
   details: string[];
+  price?: string;
 };
 
-export type Testimonial = { name: string; text: string; procedure?: string; rating?: number };
+export type Testimonial = { name: string; text: string; procedure?: string; rating?: number; date?: string };
+export type MainService = { name: string; intro: string; forYouTitle: string; forYou: string[] };
 export type Faq = { q: string; a: string };
 
 export type JourneyStep = { label: string; text: string };
@@ -82,11 +97,20 @@ export type SiteContent = {
   hero: Hero;
   story: { intro: string; chapters: StoryChapter[] };
   cases: { intro: string; items: CaseStudy[] };
+  mainService?: MainService;
   services: Service[];
+  reviews?: { rating: string; count: number; url: string; mostMentioned: string };
   testimonials: Testimonial[];
   faqs: Faq[];
   journey?: Journey;
-  booking: { title: string; intro: string; reasons: { id: BookingReason; label: string }[]; reassurance: string[] };
+  booking: {
+    title: string;
+    intro: string;
+    reasons: { id: BookingReason; label: string }[];
+    reassurance: string[];
+    whatsappText?: string;
+    doctoraliaLabel?: string;
+  };
   seo: { title: string; description: string; keywords: string[] };
 };
 

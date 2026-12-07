@@ -5,7 +5,7 @@ export const SITE_NAME = content.doctor.name;
 
 export const THEME = { bone: "#FAF7F2", ink: "#3D332A", peach: "#ECCEAB", mochaDeep: "#6E5D43" } as const;
 
-export function whatsappLink(text = "Hola Dra. Vannia, me gustaría agendar una valoración."): string {
+export function whatsappLink(text = content.booking.whatsappText ?? "Hola Dra. Vannia, me gustaría agendar una valoración."): string {
   return `https://wa.me/${content.doctor.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 

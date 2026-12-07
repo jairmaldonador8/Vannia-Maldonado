@@ -9,8 +9,7 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 
 export function PhysicianJsonLd() {
   const { doctor, services } = content;
-  const nasal = services.find((s) => s.id === "nasal");
-  const procedures = [...new Set([...(nasal?.details ?? []), ...services.flatMap((s) => s.details)])];
+  const procedures = [content.mainService?.name, ...services.map((s) => s.name)].filter((n): n is string => Boolean(n));
 
   return (
     <JsonLd
@@ -19,7 +18,16 @@ export function PhysicianJsonLd() {
         "@type": ["Physician", "MedicalBusiness"],
         "@id": `${SITE_URL}/#physician`,
         name: doctor.name,
-        jobTitle: "Otorrinolaringóloga",
+        jobTitle: "Otorrinolaringóloga y Cirujana de Cabeza y Cuello",
+        priceRange: "Valoración $1,200 MXN",
+        paymentAccepted: "Efectivo, transferencia",
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Facultad de Medicina, UNAM" },
+        memberOf: [
+          { "@type": "Organization", name: "Sociedad Mexicana de Otorrinolaringología y Cirugía de Cabeza y Cuello" },
+          { "@type": "Organization", name: "Sociedad Mexicana de Rinología y Cirugía Plástica Facial" },
+        ],
+        // aggregateRating omitido a propósito: las reseñas son de Doctoralia y mostrarlas como calificación propia
+        // en un Physician/LocalBusiness cae en «reseñas autorreferenciales» (no elegibles para resultados enriquecidos de Google).
         description: content.seo.description,
         url: SITE_URL,
         image: `${SITE_URL}${doctor.portrait.src}`,
@@ -27,13 +35,13 @@ export function PhysicianJsonLd() {
         medicalSpecialty: "Otolaryngologic",
         address: {
           "@type": "PostalAddress",
-          streetAddress: doctor.address,
+          streetAddress: "Amerimed Hospitals, consultorio 401. Calle 149, Tablajes 27790 y 24540, Chichí Suárez",
           addressLocality: "Mérida",
           addressRegion: "Yucatán",
           postalCode: "97306",
           addressCountry: "MX",
         },
-        areaServed: { "@type": "City", name: "Mérida" },
+        areaServed: [{ "@type": "City", name: "Mérida" }, { "@type": "City", name: "Valladolid" }],
         sameAs: doctor.socials.map((s) => s.url),
         availableService: procedures.map((name) => ({ "@type": "MedicalProcedure", name })),
       }}

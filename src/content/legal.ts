@@ -16,7 +16,7 @@ export const privacy: PrivacyNotice = {
   updatedAt: "2026-12-06",
 
   simplified:
-    "Responsable: Dra. Vannia Maldonado, Mérida, Yucatán. Usamos tu nombre, teléfono, correo (opcional), motivo de consulta y notas para agendar y confirmar tu cita, contactarte y brindarte atención médica. Las notas pueden incluir datos de salud (datos sensibles), que tratamos solo con tu consentimiento expreso. También usamos tus datos para recordatorios y encuestas de satisfacción; si no quieres, escríbenos y lo dejamos de hacer. Usamos proveedores tecnológicos (Supabase, Vercel, Google y WhatsApp/Meta), algunos en Estados Unidos. Derechos ARCO: [CONFIRMAR: correo para derechos ARCO]. Lee el Aviso de Privacidad Integral.",
+    "Responsable: Dra. Vannia G. Maldonado Arzate, con domicilio en Amerimed Hospitals, consultorio 401, Calle 149, Tablajes 27790 y 24540, Chichí Suárez, 97306 Mérida, Yucatán. Usamos tu nombre, teléfono, correo (opcional), motivo de consulta y notas para agendar y confirmar tu cita, contactarte y brindarte atención médica. Las notas pueden incluir datos de salud (datos sensibles), que tratamos solo con tu consentimiento expreso. También usamos tus datos para recordatorios y encuestas de satisfacción; si no quieres, escríbenos y lo dejamos de hacer. Usamos proveedores tecnológicos (Supabase, Vercel, Google y WhatsApp/Meta), algunos en Estados Unidos. Derechos ARCO: escribe a orl.vannia.maldonado@gmail.com. Lee el Aviso de Privacidad Integral.",
 
   consentLabel:
     "He leído el Aviso de Privacidad y consiento expresamente el tratamiento de mis datos personales, incluidos los datos sensibles de salud que pueda escribir en mis notas.",
@@ -27,10 +27,10 @@ export const privacy: PrivacyNotice = {
       title: "1. Quién es el responsable de tus datos personales",
       body: [
         "La Dra. Vannia Maldonado, médica otorrinolaringóloga, con consultorio en Mérida, Yucatán (en adelante, la \"Responsable\"), es quien decide sobre el tratamiento de tus datos personales y quien los protege, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (en adelante, la \"Ley\").",
-        "Nombre o razón social para efectos fiscales: [CONFIRMAR: nombre completo / razón social y RFC].",
-        "Domicilio: [CONFIRMAR: domicilio completo del consultorio; en el sitio anterior solo aparece \"Mérida, Yucatán\"].",
+        "Nombre de la responsable: Vannia G. Maldonado Arzate. [CONFIRMAR: razón social y RFC para efectos fiscales].",
+        "Domicilio: Amerimed Hospitals, consultorio 401, Calle 149, Tablajes 27790 y 24540, Chichí Suárez, 97306 Mérida, Yucatán (entrada por Héroes).",
         "Teléfono: 999 991 5653.",
-        "Correo electrónico para asuntos de privacidad y derechos ARCO: [CONFIRMAR: correo electrónico de privacidad].",
+        "Correo electrónico para asuntos de privacidad y derechos ARCO: orl.vannia.maldonado@gmail.com.",
         "Persona o área encargada de atender solicitudes de privacidad: [CONFIRMAR: nombre o cargo].",
       ],
     },
@@ -63,7 +63,7 @@ export const privacy: PrivacyNotice = {
         "Finalidades adicionales (no son indispensables):",
         "d) Enviarte recordatorios de tu cita.",
         "e) Invitarte a contestar encuestas de satisfacción.",
-        "Si no quieres que usemos tus datos para las finalidades adicionales, escríbenos a [CONFIRMAR: correo de privacidad] indicando tu nombre y teléfono. Tu negativa no afectará tu atención ni tu cita. Puedes hacerlo al momento de agendar o en cualquier momento posterior.",
+        "Si no quieres que usemos tus datos para las finalidades adicionales, escríbenos a orl.vannia.maldonado@gmail.com indicando tu nombre y teléfono. Tu negativa no afectará tu atención ni tu cita. Puedes hacerlo al momento de agendar o en cualquier momento posterior.",
         "[CONFIRMAR: si los recordatorios de cita deben considerarse finalidad necesaria o adicional; esto es una decisión legal.]",
       ],
     },
@@ -85,7 +85,7 @@ export const privacy: PrivacyNotice = {
       title: "6. Fotografías de antes y después",
       body: [
         "Las fotografías de pacientes (antes y después) que se muestran en este sitio se publican únicamente con el consentimiento del paciente.",
-        "Si apareces en alguna fotografía y quieres retirar tu consentimiento, escríbenos a [CONFIRMAR: correo de privacidad] y la retiraremos del sitio. [CONFIRMAR: plazo para retirarla y alcance respecto a copias ya difundidas.]",
+        "Si apareces en alguna fotografía y quieres retirar tu consentimiento, escríbenos a orl.vannia.maldonado@gmail.com y la retiraremos del sitio. [CONFIRMAR: plazo para retirarla y alcance respecto a copias ya difundidas.]",
       ],
     },
     {
@@ -93,7 +93,7 @@ export const privacy: PrivacyNotice = {
       title: "7. Tus derechos ARCO y cómo ejercerlos",
       body: [
         "Tienes derecho a Acceder a tus datos y conocer cómo los usamos; Rectificarlos si son inexactos o están incompletos; Cancelarlos cuando consideres que no se requieren para las finalidades señaladas o que se usan de forma indebida; y Oponerte a su uso para fines específicos (derechos ARCO).",
-        "Para ejercerlos, envía una solicitud a [CONFIRMAR: correo de privacidad] que incluya: tu nombre completo y un medio para responderte; documentos que acrediten tu identidad (o la de tu representante); descripción clara de los datos y del derecho que quieres ejercer; y cualquier elemento que facilite localizar tus datos.",
+        "Para ejercerlos, envía una solicitud a orl.vannia.maldonado@gmail.com que incluya: tu nombre completo y un medio para responderte; documentos que acrediten tu identidad (o la de tu representante); descripción clara de los datos y del derecho que quieres ejercer; y cualquier elemento que facilite localizar tus datos.",
         "Te responderemos en los plazos que marca la Ley. [CONFIRMAR: plazos de respuesta y ejecución vigentes según la Ley de 2025.]",
         "Algunos datos del expediente clínico deben conservarse por obligación legal, por lo que su cancelación puede estar limitada. [CONFIRMAR: alcance de esta limitación y plazos de conservación aplicables.]",
       ],
@@ -102,7 +102,7 @@ export const privacy: PrivacyNotice = {
       id: "revocacion",
       title: "8. Cómo revocar tu consentimiento",
       body: [
-        "Puedes revocar en cualquier momento el consentimiento que nos diste para tratar tus datos, incluidos los sensibles, enviando tu solicitud al correo [CONFIRMAR: correo de privacidad], con los mismos datos descritos en la sección anterior.",
+        "Puedes revocar en cualquier momento el consentimiento que nos diste para tratar tus datos, incluidos los sensibles, enviando tu solicitud al correo orl.vannia.maldonado@gmail.com, con los mismos datos descritos en la sección anterior.",
         "Ten en cuenta que, si revocas tu consentimiento para finalidades necesarias, es posible que no podamos seguir atendiéndote o agendando tus citas, y que la revocación no tiene efectos hacia atrás.",
       ],
     },
@@ -110,7 +110,7 @@ export const privacy: PrivacyNotice = {
       id: "limitar-uso",
       title: "9. Cómo limitar el uso o divulgación de tus datos",
       body: [
-        "Además de lo anterior, puedes pedirnos que dejemos de enviarte recordatorios y encuestas de satisfacción, escribiendo a [CONFIRMAR: correo de privacidad]. [CONFIRMAR: si se llevará un listado de exclusión interno o se contará con algún mecanismo adicional.]",
+        "Además de lo anterior, puedes pedirnos que dejemos de enviarte recordatorios y encuestas de satisfacción, escribiendo a orl.vannia.maldonado@gmail.com. [CONFIRMAR: si se llevará un listado de exclusión interno o se contará con algún mecanismo adicional.]",
       ],
     },
     {

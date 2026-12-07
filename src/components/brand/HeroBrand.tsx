@@ -2,6 +2,7 @@
 
 import { cubicBezier, motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
+import { content } from "@/content";
 import { Wordmark } from "./Wordmark";
 
 const ease = cubicBezier(0.65, 0, 0.35, 1);
@@ -69,7 +70,15 @@ export function HeroBrand() {
       </motion.h1>
       <motion.div style={{ opacity: cueOpacity }} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-6 pb-10 motion-reduce:static motion-reduce:pb-0">
         <p className="t-nav max-w-[22rem] px-6 text-center leading-relaxed text-ink-soft sm:max-w-none">Otorrinolaringología · Rinoplastia ultrasónica · Mérida</p>
-        <span aria-hidden="true" className="block h-12 w-px origin-top bg-ink [animation:cue_2.4s_var(--ease-soft)_infinite]" />
+        {content.hero.trust && (
+          <p className="t-cap max-w-[26rem] px-6 text-center !tracking-[0.1em] leading-relaxed text-ink-soft sm:max-w-5xl">
+            <a href={content.hero.trust.href} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
+              {content.hero.trust.link}<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+            {" · "}{content.hero.trust.text}
+          </p>
+        )}
+        <span aria-hidden="true" className="block h-8 w-px origin-top bg-ink [animation:cue_2.4s_var(--ease-soft)_infinite]" />
       </motion.div>
     </section>
   );

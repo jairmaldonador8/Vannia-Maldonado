@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { content } from "@/content";
+import { Training } from "@/components/home/Training";
 import { Story } from "@/components/home/Story";
 import { PortraitMedia } from "@/components/home/PortraitMedia";
 import { PullQuote } from "@/components/home/PullQuote";
@@ -27,19 +28,18 @@ export default function SobreMiPage() {
           <div className="lg:col-span-7 lg:pt-6">
             <p className="t-cap text-mocha-deep">Sobre mí</p>
             <h1 id="sobre-title" className="t-h1 mt-5">{doctor.name}</h1>
-            <p className="t-lead mt-8">{doctor.shortBio}</p>
-            <h2 className="t-cap mt-14 text-mocha-deep">Formación y credenciales</h2>
-            <ul className="mt-5 divide-y divide-line border-y border-line">
-              {doctor.credentials.map((c) => (
-                <li key={c} className="py-3 text-[0.9375rem] leading-snug text-ink-soft">{c}</li>
+            <div className="mt-8 space-y-5">
+              {(doctor.bio ?? [doctor.shortBio]).map((para, i) => (
+                <p key={i} className={i === 0 ? "t-lead" : "text-[1.0625rem] leading-[1.75] text-ink-soft"}>{para}</p>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </section>
       <section aria-label="Mi forma de trabajar" className="section border-t border-line">
         <div className="wrap grid lg:grid-cols-12"><PullQuote className="lg:col-span-8 lg:col-start-3" /></div>
       </section>
+      <Training />
       <Story />
       <section className="border-t border-line py-24 text-center">
         <Reveal>

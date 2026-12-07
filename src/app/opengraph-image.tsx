@@ -25,7 +25,7 @@ async function loadFraunces(text: string): Promise<ArrayBuffer | null> {
 }
 
 export default async function Image() {
-  const parts = splitEmphasis(content.hero.headline);
+  const parts = splitEmphasis("Rinoplastia *ultrasónica* en Mérida");
   const text = parts.map((p) => p.text).join("") + content.doctor.name + content.doctor.city;
   const font = await loadFraunces(text);
   const family = font ? "Fraunces" : "serif";

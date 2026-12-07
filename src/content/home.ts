@@ -10,20 +10,20 @@ export const statements = {
 export const whatIDo = [
   {
     id: "rinoplastia",
-    title: "Rinoplastia ultrasónica",
-    text: "Cirugía nasal con técnica ultrasónica, planeada contigo desde la primera consulta.",
+    title: "Rinoplastia ultrasónica estética y funcional",
+    text: "Mejora la forma de tu nariz y, al mismo tiempo, cómo respiras, con un resultado natural.",
     href: "/mas-informacion#tecnica",
   },
   {
     id: "septoplastia",
-    title: "Septoplastia y respiración",
-    text: "Valoración de la obstrucción nasal y de las opciones para respirar mejor.",
-    href: "/mas-informacion#tecnica",
+    title: "Septoplastia y turbinoplastia",
+    text: "Corrigen la desviación del tabique y reducen los cornetes inflamados para que respires mejor.",
+    href: "/mas-informacion#areas",
   },
   {
     id: "consulta",
     title: "Consulta de otorrinolaringología",
-    text: "Atención de oído, nariz y garganta para adultos y niños.",
-    href: "/mas-informacion#preguntas",
+    text: "Oído tapado, sinusitis, dolor de garganta, alergias o vértigo, para niños y adultos.",
+    href: "/mas-informacion#areas",
   },
 ] as const;

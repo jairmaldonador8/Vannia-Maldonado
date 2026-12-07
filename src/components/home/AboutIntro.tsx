@@ -15,7 +15,7 @@ export function AboutIntro() {
   const inset = useTransform(scrollYProgress, [0, 1], [46, 0]);
   const clipPath = useTransform(inset, (v) => `inset(0% ${v}% 0% ${v}%)`);
   const scale = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
-  const credentials = [doctor.credentials[0], doctor.credentials[2]].filter(Boolean);
+  const highlights = (doctor.training ?? []).filter((t) => ["Especialidad", "Fellowship", "Certificación"].includes(t.kind));
 
   return (
     <section id="sobre-mi" aria-labelledby="intro-title" className="section">
@@ -32,10 +32,12 @@ export function AboutIntro() {
           <Reveal delay={0.08}>
             <h2 id="intro-title" className="t-h2 mt-5">{doctor.name}</h2>
           </Reveal>
-          <p className="t-lead mt-6">{doctor.shortBio}</p>
+          <p className="t-lead mt-6">{doctor.bioExcerpt ?? doctor.shortBio}</p>
           <Reveal delay={0.22}>
             <ul className="mt-8 space-y-1 border-t border-line pt-6 text-[0.875rem] leading-relaxed text-ink-soft">
-              {credentials.map((c) => <li key={c}>{c}</li>)}
+              {highlights.map((t) => (
+                <li key={t.kind + t.title}><span className="t-cap mr-3 text-mocha-deep">{t.kind}</span>{t.title}{t.place ? ` · ${t.place}` : ""}</li>
+              ))}
             </ul>
             <Link href="/sobre-mi" className="t-cap link-underline mt-8 inline-block">Conoce mi historia <span aria-hidden="true">→</span></Link>
           </Reveal>

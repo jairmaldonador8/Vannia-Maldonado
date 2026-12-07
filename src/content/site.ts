@@ -7,6 +7,7 @@ const CASOS = "/images/casos-exito";
 
 // Texto compartido de recuperación (referencia general tomada de las preguntas frecuentes
 // del sitio anterior; NO es la evolución de un paciente en particular).
+// TODO(confirmar con la doctora): esta «Referencia general» de recuperación viene del sitio anterior; confirmar o reemplazar con su propio criterio.
 const referenciaRecuperacion = [
   {
     label: "Primera semana",
@@ -26,116 +27,121 @@ const referenciaRecuperacion = [
   },
 ];
 
-const miLinea = "Mi trabajo empieza escuchándote.";
 
 export const content: SiteContent = {
   doctor: {
     name: "Dra. Vannia Maldonado",
-    title: "Otorrinolaringóloga · Rinoplastia ultrasónica",
+    fullName: "Dra. Vannia G. Maldonado Arzate",
+    title: "Otorrinolaringóloga y Cirujana de Cabeza y Cuello",
+    legalLine:
+      "Dra. Vannia G. Maldonado Arzate · Otorrinolaringóloga y Cirujana de Cabeza y Cuello · Cédula profesional 12034973 · Cédula de especialidad 14404635",
     credentials: [
-      "Médica Cirujana, Facultad de Medicina, UNAM",
-      "Especialista en Otorrinolaringología y Cirugía de Cabeza y Cuello (Ciudad de México, aval UNAM)",
-      "Certificada por el Consejo Mexicano de Otorrinolaringología y Cirugía de Cabeza y Cuello",
-      "Socio numerario de la Sociedad Mexicana de Otorrinolaringología",
-      "Socio numerario de la Sociedad Mexicana de Rinología y Cirugía Plástica Facial",
-      "Fellowship en Rinología y Cirugía Plástica Facial — Cuenca, Ecuador",
-      "Rotación en Rinología y Cirugía de Base de Cráneo Anterior — Sevilla, España",
-      "Rotación en Rinología y Cirugía Plástica Facial — Uberlandia, Brasil",
-      "Diplomados: Rinología y Cirugía Facial (UNAM), Laringología y Fonocirugía, Vértigo y Trastornos del Equilibrio",
-      // TODO(confirmar con la doctora): indicar a qué título corresponde cada cédula (licenciatura / especialidad).
-      "Cédulas profesionales 12034973 / 14404635",
+      // TODO(confirmar con la doctora): institución que expidió cada cédula (se debe mostrar en toda la publicidad).
+      "Cédula profesional 12034973",
+      "Cédula de especialidad 14404635",
     ],
+    // Texto de la doctora, en primera persona, tal como lo entregó (docs/content/FUENTE-DE-VERDAD.md).
+    bio: [
+      "Soy la Dra. Vannia Maldonado. Estudié Medicina en la Facultad de Medicina de la UNAM y me especialicé en Otorrinolaringología y Cirugía de Cabeza y Cuello en la Ciudad de México, con aval de la UNAM.",
+      "Mi pasión es la nariz. Por eso hice un fellowship en Rinología y Cirugía Plástica Facial en Cuenca, Ecuador, y estancias de observación en Cirugía Plástica Facial en Uberlândia, Brasil, y en Rinología y Cirugía de Base de Cráneo Anterior en Sevilla, España.",
+      "Hoy me dedico a la rinoplastia ultrasónica estética y funcional: una cirugía que busca que respires mejor y que tu nariz se vea natural y en armonía con tu rostro. Como otorrinolaringóloga, reviso por dentro lo que muchas veces no se ve: el tabique, los cornetes y la vía aérea.",
+      "Atiendo a niños y adultos en mi consultorio de Amerimed Hospitals en Mérida, y también en Valladolid. Me importa explicarte todo con calma, resolver cada duda y acompañarte desde la primera valoración hasta tu recuperación.",
+    ],
+    // TODO(confirmar con la doctora): frase personal de por qué eligió la rinoplastia y desde qué año atiende en Mérida.
+    bioExcerpt:
+      "Hoy me dedico a la rinoplastia ultrasónica estética y funcional: una cirugía que busca que respires mejor y que tu nariz se vea natural y en armonía con tu rostro.",
+    training: [
+      { kind: "Licenciatura", title: "Médica Cirujana", place: "Facultad de Medicina, UNAM" },
+      { kind: "Especialidad", title: "Otorrinolaringología y Cirugía de Cabeza y Cuello", place: "Ciudad de México, con aval de la UNAM" },
+      { kind: "Fellowship", title: "Rinología y Cirugía Plástica Facial", place: "Cuenca, Ecuador" },
+      { kind: "Observership", title: "Cirugía Plástica Facial", place: "Uberlândia, Brasil" },
+      { kind: "Observership", title: "Rinología y Cirugía de Base de Cráneo Anterior", place: "Sevilla, España" },
+      { kind: "Diplomado", title: "Rinología y Cirugía Facial", place: "UNAM" },
+      { kind: "Diplomado", title: "Laringología, Fonocirugía y Reconstrucción de la Vía Aérea" },
+      { kind: "Diplomado", title: "Vértigo y Trastornos del Equilibrio" },
+      { kind: "Certificación", title: "Otorrinolaringología y Cirugía de Cabeza y Cuello", place: "Consejo Mexicano de ORL y CCC" },
+      { kind: "Sociedad", title: "Socia numeraria", place: "Sociedad Mexicana de ORL y CCC" },
+      { kind: "Sociedad", title: "Socia", place: "Sociedad Mexicana de Rinología y Cirugía Plástica Facial" },
+    ],
+    // TODO(confirmar con la doctora): años de cada formación (hoy no se muestran) y la institución de los diplomados sin sede.
     portrait: {
       src: "/vannia.jpg",
       alt: "Retrato de la Dra. Vannia Maldonado, otorrinolaringóloga en Mérida, Yucatán",
     },
     shortBio:
-      "Soy otorrinolaringóloga y me formé en México, Brasil, España y Ecuador. Opero con rinoplastia ultrasónica y atiendo a adultos y niños en Mérida. " + miLinea,
+      "Soy otorrinolaringóloga y cirujana de cabeza y cuello por la UNAM, con fellowship en Rinología y Cirugía Plástica Facial. Atiendo a niños y adultos en Mérida.",
     quote: "Me importa explicarte todo con calma, resolver cada duda y acompañarte desde la primera valoración hasta tu recuperación.",
     // Opcional: portraitVideo: { src: "/video/vannia.mp4", poster: "/vannia.jpg" },
     // Opcional: signature: { src: "/brand/firma.svg", alt: "Firma de la Dra. Vannia Maldonado" },
     phoneDisplay: "999 991 5653",
     phoneE164: "+529999915653",
     whatsappNumber: "529999915653",
+    email: "orl.vannia.maldonado@gmail.com",
     address:
-      "Hospitalia Zona Médica, Amerimed Hospitals, Consultorio 401. Calle 149, Tablajes 27790 y 24540, Chichí Suárez, Mérida, Yucatán 97306",
+      "Amerimed Hospitals, consultorio 401. Calle 149, Tablajes 27790 y 24540, Chichí Suárez, 97306 Mérida, Yucatán. Entrada por Héroes.",
     city: "Mérida, Yucatán",
-    // TODO(confirmar con la doctora): enlace de Google Maps del consultorio (no existe en el sitio anterior).
+    // TODO(confirmar con la doctora): enlace de Google Maps del consultorio.
+    secondaryLocation: {
+      name: "Valladolid, Yucatán",
+      note: "Próximamente. Consulta disponibilidad por WhatsApp.",
+      // TODO(confirmar con la doctora): dirección y días de consulta en Valladolid.
+    },
+    schedule: "Tardes lunes, martes y jueves · mañanas miércoles y viernes · sábados a mediodía",
+    // TODO(confirmar con la doctora): horas exactas (según Doctoralia).
+    payment: "Efectivo y transferencia. Por ahora solo atención privada: no se aceptan aseguradoras.",
+    doctoraliaUrl: "https://www.doctoralia.com.mx/perfil/vannia-maldonado",
     socials: [
-      { label: "Instagram", url: "https://www.instagram.com/dra.vannia.maldonado" },
-      {
-        label: "Doctoralia",
-        url: "https://www.doctoralia.com.mx/vannia-maldonado/otorrinolaringologo/yucatan",
-      },
+      { label: "Instagram @dra.vannia.maldonado", url: "https://www.instagram.com/dra.vannia.maldonado" },
+      { label: "Doctoralia", url: "https://www.doctoralia.com.mx/perfil/vannia-maldonado" },
     ],
   },
 
   hero: {
     eyebrow: "Otorrinolaringología · Mérida, Yucatán",
-    headline: "Tu nariz, *tu mejor perfil.*",
+    headline: "Rinoplastia ultrasónica *estética y funcional* en Mérida",
     subhead:
-      "Rinoplastia ultrasónica con formación internacional y sensibilidad mexicana. Conoce mi historia, mi técnica y los casos de quienes ya confiaron en ella.",
-    primaryCta: "Agendar valoración",
-    secondaryCta: "Ver casos reales",
-    // Cifras del sitio anterior (corte: abril de 2026).
-    // TODO(confirmar con la doctora): actualizar el número y la calificación de reseñas de Doctoralia antes de publicar.
+      "Soy la Dra. Vannia Maldonado, otorrinolaringóloga y cirujana de cabeza y cuello por la UNAM, con fellowship en Rinología y Cirugía Plástica Facial. Te ayudo a respirar mejor y a sentirte bien con tu perfil.",
+    primaryCta: "Agenda tu valoración",
+    secondaryCta: "Escríbeme por WhatsApp",
+    trust: {
+      link: "5/5 en Doctoralia · 61 opiniones",
+      text: "Amerimed Hospitals, consultorio 401 · Certificada por el Consejo Mexicano de ORL y CCC",
+      href: "https://www.doctoralia.com.mx/perfil/vannia-maldonado",
+    },
     stats: [
-      { value: "44", label: "Reseñas verificadas en Doctoralia" },
-      { value: "4.9/5", label: "Calificación promedio" },
+      { value: "5/5", label: "En Doctoralia" },
+      { value: "61", label: "Opiniones" },
       { value: "4", label: "Países de formación" },
     ],
   },
 
   story: {
-    intro:
-      "Detrás de cada cirugía hay una vida. Por eso quiero que me conozcas antes de conocer el quirófano. Esta es mi historia, en capítulos.",
+    intro: "Mi camino, paso a paso.",
+    // Capítulos hechos solo con datos de la doctora. TODO(confirmar con la doctora): frase personal de por qué eligió la rinoplastia y años de cada etapa.
     chapters: [
       {
-        id: "origen",
+        id: "medicina",
         kicker: "Capítulo 01",
-        title: "Por qué la otorrinolaringología",
-        // TODO(confirmar con la doctora): contar con sus palabras qué la llevó a elegir la medicina y luego la otorrinolaringología (anécdota, persona, momento).
-        body: "Elegí la medicina para cuidar personas. Elegí la otorrinolaringología porque en una sola especialidad caben respirar, oír, hablar y también el rostro con el que te presentas al mundo. Ahí entendí que podía tratar la función y cuidar la forma al mismo tiempo.",
-      },
-      {
-        id: "unam",
-        kicker: "Capítulo 02",
-        title: "Médica cirujana por la UNAM",
-        body: "Me formé como Médica Cirujana en la Facultad de Medicina de la Universidad Nacional Autónoma de México. Ahí aprendí el rigor que todavía aplico en cada diagnóstico: primero entender, después operar.",
-        // TODO(confirmar con la doctora): años de estudio y un recuerdo de la carrera que valga la pena contar.
+        title: "Medicina en la UNAM",
+        body: "Estudié Medicina en la Facultad de Medicina de la UNAM.",
       },
       {
         id: "especialidad",
+        kicker: "Capítulo 02",
+        title: "Otorrinolaringología y Cirugía de Cabeza y Cuello",
+        body: "Me especialicé en la Ciudad de México, con aval de la UNAM. Hoy estoy certificada por el Consejo Mexicano de Otorrinolaringología y Cirugía de Cabeza y Cuello.",
+      },
+      {
+        id: "nariz",
         kicker: "Capítulo 03",
-        title: "La especialidad, en la Ciudad de México",
-        body: "Hice la especialidad en Otorrinolaringología y Cirugía de Cabeza y Cuello en la Ciudad de México, con aval de la UNAM. Hoy estoy certificada por el Consejo Mexicano de la especialidad y soy socio numerario de la Sociedad Mexicana de Otorrinolaringología.",
-        // TODO(confirmar con la doctora): sede/hospital y años de la residencia.
-      },
-      {
-        id: "tres-paises",
-        kicker: "Capítulo 04",
-        title: "Tres países para aprender a ver la nariz",
-        body: "Quise aprender de quienes hacen la cirugía nasal de otra manera. Estuve en Uberlandia, Brasil, en Rinología y Cirugía Plástica Facial, y en Sevilla, España, en Rinología y Cirugía de Base de Cráneo Anterior. Después completé un Fellowship en Rinología y Cirugía Plástica Facial en Cuenca, Ecuador.",
-        // TODO(confirmar con la doctora): años y duración de cada estancia; qué aprendió en cada lugar que cambió su manera de operar.
-      },
-      {
-        id: "tecnica",
-        kicker: "Capítulo 05",
-        title: "La técnica que decidí dominar",
-        body: "La rinoplastia ultrasónica trabaja el hueso nasal con ondas ultrasónicas, con precisión submilimétrica y sin dañar la mucosa, los cartílagos ni los vasos sanguíneos. Para ti significa una cirugía más controlada y, en general, menos inflamación y menos moretones que con la técnica tradicional. Sigo estudiándola cada día.",
-        // TODO(confirmar con la doctora): cuándo y dónde aprendió la técnica ultrasónica, y qué equipo usa.
-      },
-      {
-        id: "filosofia",
-        kicker: "Capítulo 06",
-        title: "Cada nariz es un proyecto único",
-        body: "No busco una nariz «de catálogo». Busco que tu perfil se vea como tú, y que respires mejor si lo necesitas. Antes de operar, planeamos juntas con simulación digital cómo podría verse el resultado.",
+        title: "Mi pasión es la nariz",
+        body: "Hice un fellowship en Rinología y Cirugía Plástica Facial en Cuenca, Ecuador, y estancias de observación en Uberlândia, Brasil, y en Sevilla, España.",
       },
       {
         id: "hoy",
-        kicker: "Capítulo 07",
+        kicker: "Capítulo 04",
         title: "Hoy, en Mérida",
-        body: "Atiendo en Hospitalia Zona Médica, en Mérida, a adultos y a niños de cualquier edad, también a niños con autismo y a adultos mayores, con paciencia y sin prisa. Tu consulta es privada y está pensada para que decidas con toda la información.",
+        body: "Me dedico a la rinoplastia ultrasónica estética y funcional, y atiendo a niños y adultos en Amerimed Hospitals, en Mérida, y también en Valladolid.",
         image: {
           src: "/vannia.jpg",
           alt: "La Dra. Vannia Maldonado, otorrinolaringóloga, en retrato",
@@ -166,7 +172,7 @@ export const content: SiteContent = {
         recoveryTimeline: referenciaRecuperacion,
         composite: {
           src: `${CASOS}/Caso 1/WhatsApp Image 2026-05-02 at 19.52.50 (1).jpeg`,
-          alt: "Fotografías de perfil de la paciente A, antes (izquierda) y después (derecha) de la rinoplastía",
+          alt: "Fotografías de perfil de la paciente A, antes (izquierda) y después (derecha) de la rinoplastia",
         },
         // El sitio anterior usaba este video para el Caso 1 (está en la carpeta «Antes y después»).
         video: {
@@ -193,7 +199,7 @@ export const content: SiteContent = {
         recoveryTimeline: referenciaRecuperacion,
         composite: {
           src: `${CASOS}/Caso 2/WhatsApp Image 2026-05-02 at 19.53.17.jpeg`,
-          alt: "Fotografías de perfil de la paciente B, antes (izquierda) y después (derecha) de la rinoplastía",
+          alt: "Fotografías de perfil de la paciente B, antes (izquierda) y después (derecha) de la rinoplastia",
         },
         video: {
           src: `${CASOS}/Caso 2/WhatsApp Video 2026-05-02 at 19.53.21.mp4`,
@@ -219,7 +225,7 @@ export const content: SiteContent = {
         recoveryTimeline: referenciaRecuperacion,
         composite: {
           src: `${CASOS}/Caso 3/WhatsApp Image 2026-05-02 at 19.54.25.jpeg`,
-          alt: "Fotografías de perfil de la paciente C, antes (izquierda) y después (derecha) de la rinoplastía",
+          alt: "Fotografías de perfil de la paciente C, antes (izquierda) y después (derecha) de la rinoplastia",
         },
         video: {
           src: `${CASOS}/Caso 3/WhatsApp Video 2026-05-02 at 19.54.43.mp4`,
@@ -294,7 +300,7 @@ export const content: SiteContent = {
         recoveryTimeline: referenciaRecuperacion,
         composite: {
           src: `${CASOS}/Antes y después/comparison.jpeg`,
-          alt: "Comparación de perfil de la paciente F, antes (izquierda) y después (derecha) de la rinoplastía",
+          alt: "Comparación de perfil de la paciente F, antes (izquierda) y después (derecha) de la rinoplastia",
           width: 1080,
           height: 1080,
         },
@@ -303,166 +309,105 @@ export const content: SiteContent = {
     ],
   },
 
+  // Servicio principal y otros servicios: texto de la doctora.
+  mainService: {
+    name: "Rinoplastia ultrasónica estética y funcional",
+    intro:
+      "La rinoplastia estética y funcional mejora la forma de tu nariz y, al mismo tiempo, cómo respiras. En una sola cirugía puedo corregir una giba, una punta caída o una nariz desviada, y también el tabique y los cornetes que te impiden respirar bien. Trabajo con técnica ultrasónica: un instrumento que moldea el hueso con precisión y cuida los tejidos de alrededor. Mi objetivo es un resultado natural, que se vea como tú y que funcione.",
+    forYouTitle: "¿Es para ti?",
+    forYou: [
+      "Te gustaría cambiar algo de tu perfil: giba, punta, ancho o asimetría.",
+      "Respiras mal por la nariz o vives con la nariz tapada.",
+      "Tuviste un golpe o fractura nasal.",
+      "Ya te operaste y no quedaste conforme con la forma o con la respiración.",
+    ],
+  },
+
   services: [
     {
-      id: "cirugia-nasal",
-      name: "Cirugía nasal estética y funcional",
+      id: "consulta-orl",
+      name: "Consulta de otorrinolaringología (niños y adultos)",
       summary:
-        "El centro de mi práctica: rinoplastias que cuidan la armonía de tu rostro y también tu respiración.",
-      details: [
-        "Rinoplastia ultrasónica",
-        "Rinoplastia abierta",
-        "Rinoplastia estética",
-        "Rinoplastia correctora o funcional",
-        "Septoplastia nasal",
-        "Reparación de fractura nasal",
-        "Cirugía de cornetes",
-      ],
+        "Oído tapado, sinusitis, dolor de garganta, alergias, vértigo: valoración completa con el equipo necesario en consultorio.",
+      details: [],
+      price: "$1,200 primera vez · $1,200 subsecuente",
     },
     {
-      id: "cirugia-facial",
-      name: "Cirugía facial complementaria",
-      summary:
-        "Procedimientos faciales que se planean junto con la cirugía nasal para que el conjunto se vea equilibrado.",
-      details: [
-        "Rinoplastia + bichectomía",
-        "Bichectomía (bolsas de Bichat)",
-        "Blefaroplastia (párpados)",
-        "Otoplastia (orejas)",
-        "Toxina botulínica estética",
-        "Retiro de lunares",
-      ],
+      id: "septoplastia",
+      name: "Septoplastia",
+      summary: "Corrige la desviación del tabique para que respires mejor. Cirugía ambulatoria.",
+      details: [],
+      price: "Cotización tras valoración",
     },
     {
-      id: "orl-general",
-      name: "Otorrinolaringología general",
-      summary: "Atención de oído, nariz y garganta para adultos y niños, con diagnóstico y tratamiento a tu medida.",
-      details: [
-        "Sinusitis crónica y aguda",
-        "Cirugía de pólipos nasales",
-        "Cirugía endoscópica nasosinusal",
-        "Amigdalectomía y adenoidectomía",
-        "Vértigo y trastornos del equilibrio",
-        "Trastornos de la voz",
-        "Lavado de oídos",
-      ],
+      id: "turbinoplastia",
+      name: "Turbinoplastia",
+      summary: "Reduce los cornetes inflamados que tapan la nariz. Se puede combinar con septoplastia o rinoplastia.",
+      details: [],
+      price: "Cotización tras valoración",
     },
     {
-      id: "necesidades-especiales",
-      name: "Pacientes con necesidades especiales",
-      summary:
-        "Atención paciente y empática para niños con autismo, adultos mayores y quienes necesitan un trato especialmente cuidadoso.",
-      details: [
-        "Niños con autismo",
-        "Adultos mayores",
-        "Otitis recurrente pediátrica",
-        "Adenoides y amigdalitis",
-        "Problemas respiratorios",
-        "Audiometría infantil",
-        "Hipoacusia infantil",
-      ],
+      id: "lavado-oidos",
+      name: "Lavado y limpieza de oídos",
+      summary: "Retiro de cerumen impactado con visión directa.",
+      details: [],
+      // TODO(confirmar con la doctora): precio del lavado de oídos (no se muestra hasta confirmarlo).
     },
   ],
 
-  // Reseñas verificadas de Doctoralia, tal como aparecen en el sitio anterior.
-  // TODO(confirmar con la doctora): confirmar que puede publicar los nombres tal como aparecen en Doctoralia (algunos son iniciales o nombre de pila).
+  // Reseñas de Doctoralia, textuales, solo con iniciales. Fuente: perfil de Doctoralia.
+  reviews: {
+    rating: "5 de 5",
+    count: 61,
+    url: "https://www.doctoralia.com.mx/perfil/vannia-maldonado",
+    mostMentioned: "Explicaciones detalladas, dedicación durante la visita y puntualidad.",
+  },
   testimonials: [
-    {
-      name: "Ruben Loria",
-      text: "Mi hija fue la paciente, tiene autismo. La Doctora fue muy empática y profesional con su trato. Me gustó cómo le revisó los oídos, la nariz y los ojos, con mucho cuidado y siempre interactuando con ella para tranquilizarla. Mi hija se sintió muy cómoda y cooperó. Mi esposa y yo la recomendamos ampliamente.",
-      procedure: "Primera visita de otorrinolaringología (paciente pediátrica)",
-      rating: 5,
-    },
-    {
-      name: "Marel",
-      text: "Amable y muy profesional en su trabajo. Cuenta con los aparatos necesarios para la consulta.",
-      procedure: "Primera visita de otorrinolaringología",
-      rating: 5,
-    },
-    {
-      name: "Iker",
-      text: "Excelente Dra., muy cuidadosa, profesional, la recomiendo 100%.",
-      procedure: "Lavado de oídos",
-      rating: 5,
-    },
-    {
-      name: "Diego Caro",
-      text: "Todo excelente, atención de 10, la súper recomiendo.",
-      procedure: "Primera visita de otorrinolaringología",
-      rating: 5,
-    },
-    {
-      name: "Alicia Soto",
-      text: "Muy buena atención de la Dra., llevé a mi abuelito y fue muy cuidadosa y atenta con los procedimientos que le realizó. Es muy buena, la recomiendo mucho.",
-      procedure: "Adulto mayor · Primera visita",
-      rating: 5,
-    },
-    {
-      name: "ATG",
-      text: "Una doctora muy profesional y muy buen trato. La recomiendo.",
-      procedure: "Primera visita de otorrinolaringología",
-      rating: 5,
-    },
-    {
-      name: "Christian",
-      text: "Muy buena atención y revisión de la Dra., es muy atenta y nos dio mucha confianza, la recomendamos ampliamente.",
-      procedure: "Primera visita de otorrinolaringología",
-      rating: 5,
-    },
-    {
-      name: "Román Campos",
-      text: "Muy amable y clara la doctora, con las dudas que tenía acerca de la consulta.",
-      procedure: "Consulta de valoración para rinoplastia",
-      rating: 5,
-    },
-    {
-      name: "Carlos Victoria",
-      text: "Excelente atención. Muy atenta y profesional. Muy buenas instalaciones.",
-      procedure: "Primera visita de otorrinolaringología",
-      rating: 5,
-    },
-    {
-      name: "Sergio Narvaez",
-      text: "Todo bien. Pero faltó que respondiera aunque sea un mensaje para seguimiento a mi padecimiento. Pero se me hace una buena doctora.",
-      procedure: "Primera visita de otorrinolaringología",
-      rating: 5,
-    },
+    { name: "J. H.", date: "Octubre 2024", procedure: "Rinoplastia", text: "Llevo dos meses desde que me operé la nariz y todo muy bien", rating: 5 },
+    { name: "J. S.", date: "Diciembre 2026", procedure: "Explicaciones", text: "Extremadamente clara al explicar, no deja ninguna duda sin contestar", rating: 5 },
+    { name: "C. G.", date: "Agosto 2026", procedure: "Seguimiento", text: "Me explicó todo muy claro y hay claro seguimiento", rating: 5 },
+    { name: "A. R.", date: "Mayo 2026", procedure: "Confianza", text: "La doctora súper profesional y brinda mucha confianza", rating: 5 },
+    { name: "L. A.", date: "Septiembre 2026", procedure: "Trato", text: "Atendió todas mis dudas y fue muy amable y paciente", rating: 5 },
+    { name: "R. L.", date: "Enero 2026", procedure: "Pacientes pediátricos", text: "La Doctora fue muy empática y profesional con su trato", rating: 5 },
+    { name: "P. R.", date: "Septiembre 2026", procedure: "Consulta de otorrino", text: "Será mi otorrino de cabecera", rating: 5 },
   ],
 
   faqs: [
     {
+      q: "¿Qué diferencia hay entre rinoplastia estética y funcional?",
+      a: "La estética cambia la forma; la funcional mejora la respiración. Muchas personas necesitan ambas, y se hacen en la misma cirugía.",
+    },
+    {
+      q: "¿Qué ventaja tiene la técnica ultrasónica?",
+      a: "Permite moldear el hueso con más precisión y cuidar mejor los tejidos blandos. La recuperación de cada paciente es distinta.",
+    },
+    {
+      q: "¿Cuánto cuesta?",
+      a: "La valoración cuesta $1,200. La cirugía se cotiza después de la valoración, porque depende de cada caso.",
+    },
+    {
+      q: "¿Aceptas seguros médicos? ¿Cómo se paga?",
+      a: "Por ahora atiendo solo de forma privada. Formas de pago: efectivo y transferencia.",
+    },
+    {
       q: "¿Cuánto dura la recuperación de la rinoplastia ultrasónica?",
       a: "Con la técnica ultrasónica el trauma quirúrgico es menor, y eso suele traducirse en una recuperación más amable que con la técnica tradicional. Como referencia: en la primera semana la inflamación y los moretones suelen ser mínimos y muchas personas retoman sus actividades normales; entre 2 y 3 semanas desaparece la mayoría de los moretones; a los 3 meses el resultado se ha estabilizado en buena parte. Cada persona evoluciona a su ritmo.",
+      // TODO(confirmar con la doctora): texto general conservador tomado del sitio anterior; la doctora debe dar su respuesta propia (días de férula, regreso al trabajo, resultado final, dolor).
     },
     {
       q: "¿Duele la cirugía? ¿Qué anestesia se usa?",
       a: "Se usa anestesia general: duermes durante todo el procedimiento y no sientes la cirugía. Despiertas en recuperación con el procedimiento terminado. Después puede haber molestias leves, que se manejan con los medicamentos que te indique.",
+      // TODO(confirmar con la doctora): texto general conservador tomado del sitio anterior; la doctora debe dar su respuesta propia (días de férula, regreso al trabajo, resultado final, dolor).
     },
     {
       q: "¿Cuándo veré mis resultados finales?",
       a: "Los resultados evolucionan con el tiempo. Al mes ya se aprecian cambios; a los 3 meses ha bajado la mayor parte de la inflamación; entre los 6 y los 12 meses se ve el resultado final completo. La técnica ultrasónica permite cambios más precisos, y la planeación digital te ayuda a anticipar el objetivo.",
-    },
-    {
-      q: "¿Puedo combinar la rinoplastia con otros procedimientos?",
-      a: "Sí, en muchos casos se combina. Las combinaciones más frecuentes son rinoplastia con mentoplastia (barbilla), bichectomía, blefaroplastia (párpados) o toxina botulínica. En la consulta evaluamos tu rostro completo para buscar armonía global.",
-    },
-    {
-      q: "¿La rinoplastia ultrasónica es reversible?",
-      a: "La rinoplastia es un procedimiento definitivo: no se puede «volver al antes». Por eso planeamos con simulación digital y visualizamos juntas el objetivo antes de operar. En algunos casos puede ser necesaria una revisión menor; la precisión ultrasónica busca reducir esa posibilidad. Tu decisión informada es la prioridad.",
-      // TODO(confirmar con la doctora): el sitio anterior decía que las revisiones menores ocurren en «aproximadamente 5 a 10 %» de los casos. Por criterio de publicidad médica la cifra se omitió; confirmar si se quiere publicar y con qué respaldo.
-    },
-    {
-      q: "¿Hay cicatrices? ¿Qué incisiones se hacen?",
-      a: "Depende del caso. En la rinoplastia cerrada, las incisiones quedan dentro de la nariz y no hay cicatriz visible. En la rinoplastia abierta, hay una pequeña incisión en la columela (entre los orificios nasales), con una cicatriz mínima y bien camuflada. La técnica ultrasónica requiere incisiones más pequeñas que la cirugía tradicional.",
+      // TODO(confirmar con la doctora): texto general conservador tomado del sitio anterior; la doctora debe dar su respuesta propia (días de férula, regreso al trabajo, resultado final, dolor).
     },
     {
       q: "¿Necesito tiempo libre del trabajo?",
       a: "Como referencia: trabajo de oficina, de 1 a 2 semanas (por los moretones visibles); trabajo físico o con exposición al público, de 2 a 3 semanas; deporte o actividad física intensa, una pausa de 3 a 4 semanas. Muchos pacientes regresan antes porque se sienten bien, pero lo definimos contigo en la consulta.",
-    },
-    {
-      q: "¿Cuánto cuesta la consulta y la rinoplastia?",
-      a: "La consulta inicial cuesta $1,000 MXN e incluye valoración completa, simulación digital 3D y plan de tratamiento personalizado. El costo del procedimiento depende de la complejidad de tu caso: en la consulta recibes un presupuesto detallado. También hay planes de financiamiento.",
-      // TODO(confirmar con la doctora): precio vigente de la consulta ($1,000 MXN) y condiciones de los planes de financiamiento.
+      // TODO(confirmar con la doctora): texto general conservador tomado del sitio anterior; la doctora debe dar su respuesta propia (días de férula, regreso al trabajo, resultado final, dolor).
     },
   ],
 
@@ -507,25 +452,29 @@ export const content: SiteContent = {
     ],
     reassurance: [
       "Cada consulta es privada y personalizada.",
-      "Consulta inicial de $1,000 MXN: valoración completa, simulación digital 3D y plan de tratamiento.",
-      "Atención en español y en English, para adultos y niños de cualquier edad.",
-      "Consultorio 401, Amerimed Hospitals, Hospitalia Zona Médica, Mérida.",
+      "Valoración: $1,200. Pago en efectivo o transferencia.",
+      "Atiendo a niños y adultos.",
+      "Amerimed Hospitals, consultorio 401, Mérida. Entrada por Héroes.",
     ],
+    whatsappText: "Hola Dra. Vannia, me gustaría agendar una valoración de rinoplastia.",
+    // TODO(confirmar con la doctora): texto de WhatsApp prellenado (el archivo de contenido no lo incluye; se mantiene el actual).
+    doctoraliaLabel: "Agenda en Doctoralia",
   },
 
   seo: {
     title: "Rinoplastia ultrasónica en Mérida | Dra. Vannia Maldonado",
     description:
-      "Otorrinolaringóloga en Mérida, Yucatán, especialista en rinoplastia ultrasónica. Formación en México, Brasil, España y Ecuador. Agenda tu valoración.",
+      "Otorrinolaringóloga UNAM con fellowship en Rinología y Cirugía Plástica Facial. Rinoplastia estética y funcional en Mérida y Valladolid.",
     keywords: [
-      "rinoplastia ultrasónica Mérida",
-      "rinoplastia Mérida Yucatán",
-      "otorrinolaringóloga Mérida",
-      "septoplastia Mérida",
-      "Dra. Vannia Maldonado",
-      "cirugía nasal Yucatán",
+      "rinoplastia Mérida",
+      "rinoplastía Mérida",
+      "rinoplastia ultrasónica",
       "rinoplastia funcional",
-      "otorrinolaringología pediátrica Mérida",
+      "septoplastia Mérida",
+      "otorrino Mérida",
+      "otorrinolaringólogo Valladolid",
+      "desviación de tabique",
+      "nariz tapada",
     ],
   },
 };
