@@ -26,6 +26,7 @@ Body (JSON):
 - 400 → `{ "error": "validation", "fields": { "phone": "mensaje" } }`
 - 409 → `{ "error": "slot_taken" }`
 - 429 → `{ "error": "rate_limited" }`
+- 503 → `{ "error": "unavailable" }` (producción sin base de datos; la UI ofrece WhatsApp)
 
 `whatsappUrl` is a click-to-chat fallback the UI shows after success.
 
