@@ -43,9 +43,23 @@ La tabla guarda además la fecha de aceptación del aviso de privacidad y su ver
 8. En **Compartir con personas o grupos específicos > Agregar personas**, pega el `client_email` y elige el permiso **Hacer cambios en eventos**. Enviar.
 9. En la misma pantalla, sección **Integrar el calendario**, copia el **ID del calendario** (normalmente el correo de Gmail) → variable `GOOGLE_CALENDAR_ID`.
 
-Qué hace el sistema: antes de ofrecer un horario consulta si la doctora está ocupada en ese calendario (cualquier evento bloquea el horario), y al confirmar crea un evento con los datos del paciente y recordatorios (24 h y 1 h antes). Si Google falla, la cita igual se guarda y el sistema lo registra en los logs.
+Qué hace el sistema: antes de ofrecer un horario consulta si la doctora está ocupada en ese calendario (cualquier evento bloquea el horario), y al confirmar crea un evento con los datos del paciente y recordatorios (24 h y 1 h antes). Si Google falla **al crear el evento**, la cita igual se guarda y el sistema lo registra en los logs. En cambio, si Google falla **al verificar disponibilidad** al momento de reservar, el sitio responde 503 "no disponible" y no acepta la reserva (para no arriesgar una doble reserva con Doctoralia); la consulta de horarios sí sigue mostrándose.
 
 > Limitación: la cuenta de servicio no puede invitar al paciente por correo; el aviso al paciente es por WhatsApp.
+
+## 2.1 Sincronizar Doctoralia con Google Calendar
+
+Decisión del cliente: la agenda de este sitio es la principal y Doctoralia se mantiene como canal secundario. Para evitar dobles reservas, las citas de Doctoralia deben aparecer en el Google Calendar que lee el sitio; así esos horarios se bloquean solos.
+
+> **Verificar en su panel:** los nombres exactos de los menús de Doctoralia (Docplanner) cambian y no pudimos comprobarlos; confírmalos en su panel o con soporte de Doctoralia. Normalmente la opción se llama algo como "Sincronización de calendario" / "Integración con Google Calendar" dentro de la configuración de la agenda.
+
+Opción A (preferida): en el panel de Doctoralia, activar la sincronización hacia **el mismo calendario** que se compartió con la cuenta de servicio (paso 2), es decir, el de `GOOGLE_CALENDAR_ID`. No requiere configuración adicional.
+
+Opción B: si Doctoralia solo puede escribir en otro calendario de Google, comparte ese calendario también con el correo de la cuenta de servicio (permiso **Ver todos los detalles del evento** o **Ver solo disponibilidad**) y agrega su ID en la variable opcional `GOOGLE_CALENDAR_BUSY_IDS` (varios IDs separados por coma). El sitio revisa todos esos calendarios; si alguno no se puede consultar, **no acepta reservas** (503) en lugar de arriesgar una doble reserva.
+
+Sentido contrario (pendiente de verificar): las citas reservadas en este sitio crean un evento en el calendario de la doctora. Si la sincronización de Doctoralia es **bidireccional**, ese evento podría bloquear el horario en Doctoralia automáticamente; si es solo de Doctoralia hacia Google, habrá que **bloquear manualmente** en Doctoralia las citas que lleguen por el sitio. Confirma cuál aplica y, si es manual, la doctora debe hacerlo al recibir el aviso de WhatsApp.
+
+Prueba: crea un evento de prueba en Doctoralia (o directamente en el calendario) y confirma que ese horario desaparece del sitio en pocos minutos.
 
 ## 3. Meta Business y WhatsApp Cloud API
 
@@ -125,4 +139,4 @@ Permite recibir estados de entrega y respuestas del paciente (por ejemplo "CANCE
    - WhatsApp `190`: token vencido/incorrecto.
 
 ## 6. Ajustar horarios
-Edita `src/lib/server/schedule-config.ts`: horario por día, duración de la consulta (45 min), descanso (15 min), anticipación mínima (12 h), días hacia adelante (60) y fechas bloqueadas. Para bloquear horarios puntuales, basta crear un evento en el Google Calendar de la doctora.
+Edita `src/lib/server/schedule-config.ts` (los horarios actuales son provisionales, por confirmar con la doctora): horario por día, duración de la consulta (45 min), descanso (15 min), anticipación mínima (12 h), días hacia adelante (60) y fechas bloqueadas. Para bloquear horarios puntuales, basta crear un evento en el Google Calendar de la doctora.

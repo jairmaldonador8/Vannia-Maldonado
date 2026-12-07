@@ -4,6 +4,7 @@ import { __resetConfig, loadConfig } from "../config";
 import { createBooking } from "../bookings";
 import { getAvailability } from "../availability";
 import { __setStore } from "../store";
+import { FIXTURE } from "./fixture";
 
 const flag = (env: Record<string, string>) => loadConfig(env as NodeJS.ProcessEnv).bookingsUnavailable;
 
@@ -27,10 +28,10 @@ test("production without Supabase: 503 on booking, availability still works", as
   __resetConfig();
   __setStore(undefined);
   try {
-    const r = await createBooking({});
+    const r = await createBooking({}, new Date(), FIXTURE);
     assert.equal(r.status, 503);
     assert.deepEqual(r.body, { error: "unavailable" });
-    const a = await getAvailability("2026-12-08", new Date("2026-12-06T18:00:00Z"));
+    const a = await getAvailability("2026-12-08", new Date("2026-12-06T18:00:00Z"), FIXTURE);
     assert.equal(a.slots.length, 7);
   } finally {
     process.env = prev;

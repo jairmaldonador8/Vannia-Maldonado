@@ -25,14 +25,16 @@ export const SCHEDULE: ScheduleConfig = {
   bufferMinutes: 15,
   minNoticeHours: 12,
   maxDaysAhead: 60,
+  // PROVISIONAL segun su agenda de Doctoralia (2026-12-06): tardes L/M/J, mananas Mi/V, sabados a mediodia.
+  // TODO(confirmar con la doctora): horas exactas y dias de Valladolid.
   weekly: {
     0: [],
-    1: [["10:00", "14:00"], ["16:00", "19:00"]],
-    2: [["10:00", "14:00"], ["16:00", "19:00"]],
-    3: [["10:00", "14:00"], ["16:00", "19:00"]],
-    4: [["10:00", "14:00"], ["16:00", "19:00"]],
-    5: [["10:00", "14:00"], ["16:00", "19:00"]],
-    6: [["10:00", "13:00"]],
+    1: [["16:00", "20:00"]],
+    2: [["16:00", "20:00"]],
+    3: [["09:00", "13:00"]],
+    4: [["16:00", "20:00"]],
+    5: [["09:00", "13:00"]],
+    6: [["11:00", "14:00"]],
   },
   blockedDates: [],
 };

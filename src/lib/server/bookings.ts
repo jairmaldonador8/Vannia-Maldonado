@@ -1,17 +1,21 @@
 import { privacy } from "@/content/legal";
-import { getSlotsForDate } from "./availability";
+import { BusyCheckError, getSlotsForDate } from "./availability";
 import { createEvent } from "./calendar";
 import { getConfig } from "./config";
 import { logError, logInfo, maskPhone } from "./log";
 import { localDate, toIso } from "./schedule";
-import { MAX_ACTIVE_BOOKINGS_PER_PHONE, SCHEDULE } from "./schedule-config";
+import { MAX_ACTIVE_BOOKINGS_PER_PHONE, SCHEDULE, type ScheduleConfig } from "./schedule-config";
 import { getStore, SlotTakenError } from "./store";
 import { parseBooking } from "./validation";
 import { buildWhatsappUrl, notifyDoctor, notifyPatient } from "./whatsapp";
 
 export type ServiceResult = { status: number; body: Record<string, unknown> };
 
-export async function createBooking(raw: unknown, now = new Date()): Promise<ServiceResult> {
+export async function createBooking(
+  raw: unknown,
+  now = new Date(),
+  cfg: ScheduleConfig = SCHEDULE,
+): Promise<ServiceResult> {
   if (getConfig().bookingsUnavailable) {
     logError("booking.unavailable", "storage not configured in production");
     return { status: 503, body: { error: "unavailable" } };
@@ -28,7 +32,14 @@ export async function createBooking(raw: unknown, now = new Date()): Promise<Ser
 
   // El horario debe ser uno de los que hoy ofrece /api/availability.
   const startMs = new Date(data.slotStart).getTime();
-  const slots = await getSlotsForDate(localDate(new Date(startMs), SCHEDULE.timezone), now);
+  let slots;
+  try {
+    // strict: si Calendar esta configurado y freebusy falla, NO se reserva (evita doble reserva con Doctoralia).
+    slots = await getSlotsForDate(localDate(new Date(startMs), cfg.timezone), now, cfg, true);
+  } catch (e) {
+    if (e instanceof BusyCheckError) return { status: 503, body: { error: "unavailable" } };
+    throw e;
+  }
   const slot = slots.find((s) => s.start.getTime() === startMs);
   if (!slot) return { status: 409, body: { error: "slot_taken" } };
 
@@ -81,8 +92,8 @@ export async function createBooking(raw: unknown, now = new Date()): Promise<Ser
     status: 201,
     body: {
       id: booking.id,
-      start: toIso(booking.start, SCHEDULE.timezone),
-      end: toIso(booking.end, SCHEDULE.timezone),
+      start: toIso(booking.start, cfg.timezone),
+      end: toIso(booking.end, cfg.timezone),
       status: "confirmed",
       calendarAdded,
       whatsappNotified,

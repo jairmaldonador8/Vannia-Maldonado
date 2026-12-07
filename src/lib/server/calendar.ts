@@ -25,18 +25,25 @@ export async function getBusyIntervals({ start, end }: Interval): Promise<Interv
   const cfg = getConfig().calendar;
   if (!cfg) return [];
   const cal = await getClient();
+  const ids = [...new Set([cfg.calendarId, ...cfg.busyCalendarIds])];
   const res = await cal.freebusy.query({
     requestBody: {
       timeMin: start.toISOString(),
       timeMax: end.toISOString(),
       timeZone: SCHEDULE.timezone,
-      items: [{ id: cfg.calendarId }],
+      items: ids.map((id) => ({ id })),
     },
   });
-  const busy = res.data.calendars?.[cfg.calendarId]?.busy ?? [];
-  return busy
-    .filter((b) => b.start && b.end)
-    .map((b) => ({ start: new Date(b.start!), end: new Date(b.end!) }));
+  const out: Interval[] = [];
+  for (const id of ids) {
+    const c = res.data.calendars?.[id];
+    // Un calendario sin acceso/inexistente no devuelve "busy": no debe interpretarse como libre.
+    if (!c || c.errors?.length) {
+      throw new Error(`freebusy error for calendar ${id}: ${c?.errors?.map((e) => e.reason).join(",") ?? "missing"}`);
+    }
+    for (const b of c.busy ?? []) if (b.start && b.end) out.push({ start: new Date(b.start), end: new Date(b.end) });
+  }
+  return out;
 }
 
 /** Crea el evento. Devuelve el id (o "mock-event" en modo mock). Lanza si falla. */

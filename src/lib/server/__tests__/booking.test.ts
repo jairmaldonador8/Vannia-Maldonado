@@ -2,10 +2,28 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizePhone } from "../phone";
 import { generateSlots, toIso } from "../schedule";
-import { SCHEDULE } from "../schedule-config";
+import type { ScheduleConfig } from "../schedule-config";
 import { parseBooking } from "../validation";
 import { __resetRateLimit, rateLimit } from "../ratelimit";
 
+// Fixture fija: independiente del horario real de produccion (schedule-config.ts).
+const SCHEDULE: ScheduleConfig = {
+  timezone: "America/Merida",
+  slotMinutes: 45,
+  bufferMinutes: 15,
+  minNoticeHours: 12,
+  maxDaysAhead: 60,
+  weekly: {
+    0: [],
+    1: [["10:00", "14:00"], ["16:00", "19:00"]],
+    2: [["10:00", "14:00"], ["16:00", "19:00"]],
+    3: [["10:00", "14:00"], ["16:00", "19:00"]],
+    4: [["10:00", "14:00"], ["16:00", "19:00"]],
+    5: [["10:00", "14:00"], ["16:00", "19:00"]],
+    6: [["10:00", "13:00"]],
+  },
+  blockedDates: [],
+};
 const TZ = SCHEDULE.timezone;
 // Domingo 2026-12-06 12:00 hora Merida
 const NOW = new Date("2026-12-06T18:00:00Z");

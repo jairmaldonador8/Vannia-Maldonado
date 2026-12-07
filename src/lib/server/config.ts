@@ -12,6 +12,7 @@ const envSchema = z.object({
   GOOGLE_SERVICE_ACCOUNT_EMAIL: opt,
   GOOGLE_PRIVATE_KEY: opt,
   GOOGLE_CALENDAR_ID: opt,
+  GOOGLE_CALENDAR_BUSY_IDS: opt,
   WHATSAPP_TOKEN: opt,
   WHATSAPP_PHONE_NUMBER_ID: opt,
   WHATSAPP_API_VERSION: opt,
@@ -27,7 +28,7 @@ const envSchema = z.object({
 
 export type ServerConfig = {
   supabase: { url: string; serviceRoleKey: string } | null;
-  calendar: { email: string; privateKey: string; calendarId: string } | null;
+  calendar: { email: string; privateKey: string; calendarId: string; busyCalendarIds: string[] } | null;
   whatsapp: {
     token: string;
     phoneNumberId: string;
@@ -60,6 +61,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
           email: e.GOOGLE_SERVICE_ACCOUNT_EMAIL,
           privateKey: e.GOOGLE_PRIVATE_KEY.replace(/^"|"$/g, "").replace(/\\n/g, "\n"),
           calendarId: e.GOOGLE_CALENDAR_ID,
+          busyCalendarIds: (e.GOOGLE_CALENDAR_BUSY_IDS ?? "")
+            .split(",")
+            .map((x) => x.trim())
+            .filter(Boolean),
         }
       : null;
 
