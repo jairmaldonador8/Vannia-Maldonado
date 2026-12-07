@@ -1,56 +1,66 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Logo } from "./Logo";
+import { useMotionValueEvent, useScroll } from "motion/react";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { MobileMenu } from "./MobileMenu";
-import { BOOK_HREF, NAV_LINKS } from "./nav";
+import { BOOK_HREF, NAV_LEFT, NAV_RIGHT } from "./nav";
+
+const linkCls = "t-nav link-underline py-2 text-ink hover:text-mocha-deep";
 
 export function Header() {
+  const home = usePathname() === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled((prev) => (prev === y > 24 ? prev : y > 24)));
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled((prev) => (prev === y > 8 ? prev : y > 8)));
 
   return (
     <>
-      <motion.header
-        initial={{ y: -16 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-          scrolled ? "bg-bone/80 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"
-        }`}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-md transition-shadow duration-500 ${scrolled || !home ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}
       >
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between">
-          <Logo />
-          <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
-            {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="link-underline py-1 text-[0.9rem] font-medium text-ink-soft hover:text-ink">
-                {l.label}
-              </Link>
+        <div className="mx-auto grid h-[var(--header-h)] max-w-[120rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 sm:px-8">
+          <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+            {NAV_LEFT.map((l) => (
+              <Link key={l.href} href={l.href} className={linkCls}>{l.label}</Link>
             ))}
-            <Link href={BOOK_HREF} className="btn btn-primary !min-h-11 !px-6">
-              Agendar cita
-            </Link>
           </nav>
-          <button
-            type="button"
-            className="relative -mr-2 flex size-12 items-center justify-center lg:hidden"
-            aria-label="Abrir menú"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <span aria-hidden="true" className="flex w-6 flex-col gap-[7px]">
-              <span className="block h-px bg-ink" />
-              <span className="block h-px w-4 self-end bg-ink" />
-            </span>
-          </button>
+          <span className="lg:hidden" />
+
+          {/* centre: docked wordmark (the home overlay travels to #wm-slot) */}
+          {home ? (
+            <span id="wm-slot" aria-hidden="true" className="wm-docked block h-4" />
+          ) : (
+            <Link href="/" aria-label="Dra. Vannia Maldonado — inicio" className="wm-docked block text-ink">
+              <Wordmark />
+            </Link>
+          )}
+
+          <div className="flex items-center justify-end gap-8">
+            <nav aria-label="Secundaria" className="hidden items-center gap-8 lg:flex">
+              {NAV_RIGHT.map((l) => (
+                <Link key={l.href} href={l.href} className={linkCls}>{l.label}</Link>
+              ))}
+              <Link href={BOOK_HREF} className="t-nav border border-ink px-4 py-2.5 text-ink transition-colors hover:bg-ink hover:text-white">
+                Agendar cita
+              </Link>
+            </nav>
+            <button
+              type="button"
+              className="t-nav -mr-2 px-2 py-4 lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              Menú
+            </button>
+          </div>
         </div>
-      </motion.header>
+      </header>
       <MobileMenu open={open} onClose={close} />
     </>
   );

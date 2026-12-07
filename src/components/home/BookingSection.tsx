@@ -7,14 +7,13 @@ export function BookingSection({ asPage = false }: { asPage?: boolean }) {
   const { booking, doctor } = content;
   const Heading = asPage ? "h1" : "h2";
   return (
-    <section id="agendar" aria-labelledby="agendar-title" className={`section relative overflow-hidden bg-cream ${asPage ? "pt-[calc(var(--header-h)+4rem)]" : ""}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 size-[34rem] rounded-full bg-peach-light/70 blur-3xl" />
+    <section id="agendar" aria-labelledby="agendar-title" className={`section relative ${asPage ? "pt-[calc(var(--header-h)+5rem)]" : ""}`}>
       <div className="wrap relative grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-            <Reveal><p className="t-eyebrow">Agendar</p></Reveal>
+            <Reveal><p className="t-cap text-mocha-deep">Agendar</p></Reveal>
             <Reveal delay={0.08}>
-              <Heading id="agendar-title" className="t-h1 mt-5">
+              <Heading id="agendar-title" className="t-h2 mt-5">
                 {booking.title.replace(/\.$/, "")}
                 <span className="t-em">.</span>
               </Heading>
@@ -24,7 +23,7 @@ export function BookingSection({ asPage = false }: { asPage?: boolean }) {
               <ul className="mt-8 space-y-3 text-[0.95rem]">
                 {booking.reassurance.map((r) => (
                   <li key={r} className="flex items-center gap-3">
-                    <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-peach text-xs text-ink">✓</span>
+                    <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center border border-line text-xs text-mocha-deep">✓</span>
                     {r}
                   </li>
                 ))}

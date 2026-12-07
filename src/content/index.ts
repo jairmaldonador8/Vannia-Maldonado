@@ -3,3 +3,4 @@
 export { content } from "./site";
 export { privacy } from "./legal";
 export type * from "./types";
+export { statements, whatIDo } from "./home";

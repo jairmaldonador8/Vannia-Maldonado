@@ -336,7 +336,6 @@ export const content: SiteContent = {
         "Sinusitis crónica y aguda",
         "Cirugía de pólipos nasales",
         "Cirugía endoscópica nasosinusal",
-        "Cirugía de ronquido y apnea",
         "Amigdalectomía y adenoidectomía",
         "Vértigo y trastornos del equilibrio",
         "Trastornos de la voz",

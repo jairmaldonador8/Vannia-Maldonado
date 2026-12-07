@@ -1,25 +1,19 @@
-import { Hero } from "@/components/home/Hero";
-import { Marquee } from "@/components/home/Marquee";
-import { Story } from "@/components/home/Story";
-import { CasesShowcase } from "@/components/home/CasesShowcase";
-import { Technique } from "@/components/home/Technique";
+import { HeroBrand } from "@/components/brand/HeroBrand";
+import { Statements } from "@/components/home/Statements";
+import { WhatIDo } from "@/components/home/WhatIDo";
+import { CasesGrid } from "@/components/home/CasesGrid";
 import { Testimonials } from "@/components/home/Testimonials";
-import { Faq } from "@/components/home/Faq";
-import { BookingSection } from "@/components/home/BookingSection";
-import { FaqJsonLd } from "@/components/seo/JsonLd";
+import { ClosingCta } from "@/components/home/ClosingCta";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <Story />
-      <CasesShowcase />
-      <Technique />
+      <HeroBrand />
+      <Statements />
+      <WhatIDo />
+      <CasesGrid />
       <Testimonials />
-      <Faq />
-      <BookingSection />
-      <FaqJsonLd />
+      <ClosingCta />
     </>
   );
 }

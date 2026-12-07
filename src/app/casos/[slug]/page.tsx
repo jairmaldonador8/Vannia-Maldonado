@@ -49,19 +49,19 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
 
   return (
     <article>
-      <header className="wrap pt-[calc(var(--header-h)+3rem)] sm:pt-[calc(var(--header-h)+5rem)]">
+      <header className="wrap pt-[calc(var(--header-h)+3rem)] sm:pt-[calc(var(--header-h)+4rem)]">
         <nav aria-label="Migas de pan" className="text-sm text-ink-soft">
           <Link href="/casos" className="link-underline hover:text-ink">← Casos</Link>
         </nav>
-        <p className="t-eyebrow mt-8">
+        <p className="t-cap mt-8 text-mocha-deep">
           Caso <span className="t-num">{String(index + 1).padStart(2, "0")}</span> · {study.procedure}
         </p>
-        <h1 className="t-display mt-5 max-w-5xl" style={{ fontSize: "clamp(2.75rem, 7vw, 6.5rem)" }}>
+        <h1 className="t-h1 mt-5 max-w-5xl">
           <WordsReveal text={study.title} immediate delay={0.1} />
         </h1>
         <ul className="mt-8 flex flex-wrap gap-2" aria-label="Etiquetas">
           {study.tags.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-cream px-4 py-1.5 text-sm text-ink-soft">{t}</li>
+            <li key={t} className="border border-line px-4 py-1.5 text-[0.8125rem] text-ink-soft">{t}</li>
           ))}
         </ul>
       </header>
@@ -70,7 +70,7 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
         <div className="lg:col-span-6">
           <div className="space-y-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
             {media.map((m, i) => (
-              <figure key={m.src} className={`relative overflow-hidden rounded-[1.75rem] bg-paper shadow-[var(--shadow-lift)] ${i === 0 ? aspectClass(study) : "aspect-[4/5]"}`}>
+              <figure key={m.src} className={`relative overflow-hidden bg-paper ${i === 0 ? aspectClass(study) : "aspect-[4/5]"}`}>
                 <Image src={m.src} alt={m.alt} fill priority={i === 0} sizes="(min-width:1024px) 48vw, 94vw" className="object-cover object-top" />
               </figure>
             ))}
@@ -84,7 +84,7 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
               <Reveal as="li" key={s.n} className="grid grid-cols-[3.5rem_1fr] gap-4">
                 <span aria-hidden="true" className="t-num font-display text-4xl font-light text-mocha">{s.n}</span>
                 <div>
-                  <h2 className="t-eyebrow">{s.label}</h2>
+                  <h2 className="t-cap text-mocha-deep">{s.label}</h2>
                   <p className="mt-3 font-display text-[1.45rem] leading-[1.4] text-ink" style={{ fontVariationSettings: '"opsz" 30' }}>{s.text}</p>
                 </div>
               </Reveal>
@@ -93,7 +93,7 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
 
           {study.quote && (
             <Reveal className="mt-16">
-              <blockquote className="rounded-[1.75rem] bg-peach-light p-8 font-display text-[1.6rem] italic leading-snug">
+              <blockquote className="border-l border-mocha p-8 font-display text-[1.6rem] font-light italic leading-snug">
                 “{study.quote}”
                 <footer className="mt-4 font-sans text-sm not-italic text-ink-soft">— {study.patientAlias}</footer>
               </blockquote>
@@ -119,7 +119,7 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
             <section aria-labelledby="video" className="mt-20">
               <h2 id="video" className="t-h3">Míralo en movimiento</h2>
               <video
-                className="mt-6 w-full rounded-[1.75rem] bg-ink"
+                className="mt-6 w-full bg-ink"
                 controls
                 playsInline
                 preload="metadata"
@@ -136,16 +136,16 @@ export default async function CasePage({ params }: PageProps<"/casos/[slug]">) {
 
       <section aria-labelledby="cta-caso" className="section">
         <div className="wrap">
-          <div className="rounded-[2.5rem] bg-ink px-8 py-16 text-center text-bone sm:px-16 lg:py-24">
-            <p className="t-eyebrow !text-peach">Tu historia también cuenta</p>
-            <h2 id="cta-caso" className="t-h1 mx-auto mt-5 max-w-3xl !text-bone">¿Hablamos de <span className="t-em !text-peach">tu caso?</span></h2>
-            <p className="mx-auto mt-6 max-w-xl text-bone/75">La primera valoración es una conversación, sin compromiso. Vemos tu rostro y planeamos juntas.</p>
-            <Link href="/agendar" className="btn mt-10 !bg-peach !text-ink hover:!bg-peach-light">Agendar valoración <span aria-hidden="true">→</span></Link>
+          <div className="border-t border-line px-8 py-16 text-center sm:px-16 lg:py-24">
+            <p className="t-cap text-mocha-deep">Tu historia también cuenta</p>
+            <h2 id="cta-caso" className="t-h1 mx-auto mt-5 max-w-3xl">¿Hablamos de <span className="t-em">tu caso?</span></h2>
+            <p className="mx-auto mt-6 max-w-xl text-ink-soft">La primera valoración es una conversación, sin compromiso. Vemos tu rostro y planeamos juntas.</p>
+            <Link href="/contacto#agendar" className="btn btn-primary mt-10 !rounded-none">Agendar valoración <span aria-hidden="true">→</span></Link>
           </div>
           <nav aria-label="Otros casos" className="mt-16 grid gap-6 sm:grid-cols-2">
             {[{ s: prev, dir: "← Anterior" }, { s: next, dir: "Siguiente →" }].map(({ s, dir }, i) => (
-              <Link key={dir} href={caseHref(s.slug)} className={`group block rounded-[1.5rem] border border-line p-6 transition-colors hover:bg-cream ${i === 1 ? "sm:text-right" : ""}`}>
-                <span className="t-eyebrow">{dir}</span>
+              <Link key={dir} href={caseHref(s.slug)} className={`group block border border-line p-6 transition-colors hover:bg-cream ${i === 1 ? "sm:text-right" : ""}`}>
+                <span className="t-cap text-mocha-deep">{dir}</span>
                 <span className="t-h3 mt-2 block">{s.title}</span>
               </Link>
             ))}

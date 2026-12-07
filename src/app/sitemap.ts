@@ -14,7 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1, "weekly"),
     entry("/casos", 0.8, "weekly"),
     ...content.cases.items.map((c) => entry(caseHref(c.slug), 0.6, "monthly")),
-    entry("/agendar", 0.9, "monthly"),
+    entry("/sobre-mi", 0.8, "monthly"),
+    entry("/contacto", 0.9, "monthly"),
+    entry("/mas-informacion", 0.7, "monthly"),
+    entry("/agendar", 0.6, "monthly"),
     entry("/aviso-de-privacidad", 0.2, "yearly"),
   ];
 }

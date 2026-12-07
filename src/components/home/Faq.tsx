@@ -13,7 +13,7 @@ export function Faq() {
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-            <Reveal><p className="t-eyebrow">Preguntas frecuentes</p></Reveal>
+            <Reveal><p className="t-cap text-mocha-deep">Preguntas frecuentes</p></Reveal>
             <Reveal delay={0.08}>
               <h2 id="faq-title" className="t-h2 mt-5">
                 Respuestas a <span className="t-em">tus dudas.</span>
