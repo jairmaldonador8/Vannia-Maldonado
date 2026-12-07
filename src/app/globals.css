@@ -220,6 +220,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 
 /* About-intro portrait reveal: reduced motion just shows the image. */
 @media (prefers-reduced-motion: reduce) {
+  .journey-line { transform: none !important; }
   .reveal-clip, .curtain { clip-path: none !important; animation: none !important; }
   .reveal-clip > *, .curtain-inner { transform: none !important; animation: none !important; }
   .about-clip { clip-path: none !important; }

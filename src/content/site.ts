@@ -26,6 +26,8 @@ const referenciaRecuperacion = [
   },
 ];
 
+const miLinea = "Mi trabajo empieza escuchándote.";
+
 export const content: SiteContent = {
   doctor: {
     name: "Dra. Vannia Maldonado",
@@ -48,7 +50,10 @@ export const content: SiteContent = {
       alt: "Retrato de la Dra. Vannia Maldonado, otorrinolaringóloga en Mérida, Yucatán",
     },
     shortBio:
-      "Soy otorrinolaringóloga y me formé en México, Brasil, España y Ecuador. Opero con rinoplastia ultrasónica y atiendo a adultos y niños en Mérida. Mi trabajo empieza escuchándote.",
+      "Soy otorrinolaringóloga y me formé en México, Brasil, España y Ecuador. Opero con rinoplastia ultrasónica y atiendo a adultos y niños en Mérida. " + miLinea,
+    quote: "Me importa explicarte todo con calma, resolver cada duda y acompañarte desde la primera valoración hasta tu recuperación.",
+    // Opcional: portraitVideo: { src: "/video/vannia.mp4", poster: "/vannia.jpg" },
+    // Opcional: signature: { src: "/brand/firma.svg", alt: "Firma de la Dra. Vannia Maldonado" },
     phoneDisplay: "999 991 5653",
     phoneE164: "+529999915653",
     whatsappNumber: "529999915653",
@@ -460,6 +465,35 @@ export const content: SiteContent = {
       // TODO(confirmar con la doctora): precio vigente de la consulta ($1,000 MXN) y condiciones de los planes de financiamiento.
     },
   ],
+
+  // Proceso real de la doctora (docs/content/FUENTE-DE-VERDAD.md), con sus palabras.
+  journey: {
+    eyebrow: "Tu recorrido",
+    title: "De la valoración *a tu recuperación.*",
+    intro: "Así te acompaño en cada paso.",
+    steps: [
+      {
+        label: "Valoración ($1,200)",
+        text: "Analizo tu rostro y tus proporciones, reviso tu respiración por dentro y platicamos qué te gustaría lograr.",
+      },
+      {
+        label: "Plan personalizado y cotización",
+        text: "Te explico qué se puede hacer en tu caso y te entrego tu cotización.",
+      },
+      {
+        label: "Estudios prequirúrgicos",
+        text: "Tomografía, exámenes de sangre y electrocardiograma, que se envían al menos 8 días antes de la cirugía.",
+      },
+      {
+        label: "Día de la cirugía",
+        text: "Cirugía ambulatoria en hospital: llegas con acompañante y te vas a casa el mismo día con tus indicaciones y recetas.",
+      },
+      {
+        label: "Seguimiento",
+        text: "Citas de revisión para retirar la férula y acompañarte en tu recuperación.",
+      },
+    ],
+  },
 
   booking: {
     title: "Agenda tu valoración",

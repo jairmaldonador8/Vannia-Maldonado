@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es-MX" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body>
         <noscript>
-          <style>{`.words-in,.about-img{transform:none!important}.about-clip{clip-path:none!important}`}</style>
+          <style>{`.words-in,.about-img{transform:none!important}.about-clip,.reveal-clip{clip-path:none!important}.journey-pinned{display:none!important}.journey-static{display:block!important}.journey-line{transform:none!important}`}</style>
         </noscript>
         <a href="#contenido" className="skip-link">Saltar al contenido</a>
         <Providers>

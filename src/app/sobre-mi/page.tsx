@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { content } from "@/content";
 import { Story } from "@/components/home/Story";
+import { PortraitMedia } from "@/components/home/PortraitMedia";
+import { PullQuote } from "@/components/home/PullQuote";
 import { Reveal } from "@/components/motion/Reveal";
 import { BOOK_HREF } from "@/components/layout/nav";
 
@@ -20,7 +21,7 @@ export default function SobreMiPage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden bg-paper">
-              <Image src={doctor.portrait.src} alt={doctor.portrait.alt} fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-[50%_20%]" />
+              <PortraitMedia priority sizes="(min-width:1024px) 40vw, 100vw" />
             </div>
           </div>
           <div className="lg:col-span-7 lg:pt-6">
@@ -35,6 +36,9 @@ export default function SobreMiPage() {
             </ul>
           </div>
         </div>
+      </section>
+      <section aria-label="Mi forma de trabajar" className="section border-t border-line">
+        <div className="wrap grid lg:grid-cols-12"><PullQuote className="lg:col-span-8 lg:col-start-3" /></div>
       </section>
       <Story />
       <section className="border-t border-line py-24 text-center">

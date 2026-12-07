@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { content } from "@/content";
 import { Reveal } from "@/components/motion/Reveal";
+import { PortraitMedia } from "./PortraitMedia";
 
 /** Portrait grows from a thin vertical slit to the full frame as it enters (scroll-linked). */
 export function AboutIntro() {
@@ -23,13 +23,7 @@ export function AboutIntro() {
         <div ref={ref} className="mx-auto w-full max-w-[28rem] lg:col-span-5 lg:max-w-none">
           <motion.div style={{ clipPath }} className="about-clip relative aspect-[4/5] overflow-hidden bg-paper">
             <motion.div style={{ scale }} className="about-img absolute inset-0">
-              <Image
-                src={doctor.portrait.src}
-                alt={doctor.portrait.alt}
-                fill
-                sizes="(min-width:1024px) 40vw, 92vw"
-                className="object-cover object-[50%_20%]"
-              />
+              <PortraitMedia sizes="(min-width:1024px) 40vw, 92vw" />
             </motion.div>
           </motion.div>
         </div>

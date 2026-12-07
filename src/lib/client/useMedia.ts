@@ -14,3 +14,12 @@ export function useMedia(query: string): boolean {
     () => false,
   );
 }
+
+/** True when the user asked the browser to save data (skip autoplaying video). */
+export function useSaveData(): boolean {
+  return useSyncExternalStore(
+    () => () => {},
+    () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true,
+    () => false,
+  );
+}

@@ -13,6 +13,12 @@ export type Doctor = {
   title: string; // specialty line
   credentials: string[]; // cédulas, certifications — only real facts from legacy site
   portrait: ImageRef;
+  /** Optional looping portrait video (drop the file in /public/video). Poster should be the portrait photo. */
+  portraitVideo?: { src: string; poster: string };
+  /** Optional handwritten signature (SVG/PNG, dark ink on transparent). Falls back to the typeset name. */
+  signature?: ImageRef;
+  /** Her own line, shown as a pull-quote. */
+  quote?: string;
   shortBio: string;
   phoneDisplay: string;
   phoneE164: string; // "+529999915653"
@@ -68,6 +74,9 @@ export type Service = {
 export type Testimonial = { name: string; text: string; procedure?: string; rating?: number };
 export type Faq = { q: string; a: string };
 
+export type JourneyStep = { label: string; text: string };
+export type Journey = { eyebrow: string; title: string; intro: string; steps: JourneyStep[] };
+
 export type SiteContent = {
   doctor: Doctor;
   hero: Hero;
@@ -76,6 +85,7 @@ export type SiteContent = {
   services: Service[];
   testimonials: Testimonial[];
   faqs: Faq[];
+  journey?: Journey;
   booking: { title: string; intro: string; reasons: { id: BookingReason; label: string }[]; reassurance: string[] };
   seo: { title: string; description: string; keywords: string[] };
 };

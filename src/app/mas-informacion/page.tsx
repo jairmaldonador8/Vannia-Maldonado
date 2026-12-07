@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Technique } from "@/components/home/Technique";
 import { ServicesList } from "@/components/home/ServicesList";
+import { Journey } from "@/components/home/Journey";
 import { Faq } from "@/components/home/Faq";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 
@@ -20,6 +21,7 @@ export default function MasInformacionPage() {
       </header>
       <Technique />
       <ServicesList />
+      <Journey />
       <Faq />
       <section className="border-t border-line py-16">
         <div className="wrap flex flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:justify-between">
